@@ -1,0 +1,28 @@
+{
+ "card_type": "topps",
+ "run_at": "2026-12-02T19:00:00+09:00",
+ "products": [],
+ "unverified": [],
+ "listings": [
+  {
+   "card_type": "topps",
+   "product_name": "2026 Topps Update Japan Edition ベースボールカード BOX（MLB）",
+   "product_code": null,
+   "sale_type": "first_come",
+   "shop": "BROG水道橋店",
+   "status": "in_stock",
+   "start_at": null,
+   "end_at": null,
+   "result_at": null,
+   "price": 13900,
+   "is_list_price": null,
+   "conditions": "商品ページに「入荷」の表示（数量・会員条件は表示なし）。発売日は11月20日。会員登録・ログインが必要かは未確認",
+   "pickup": "online",
+   "apply_url": null,
+   "source_url": "https://www.brog.shop/mlb-box",
+   "found_via": "定期収集（再確認）",
+   "note": "12/2夜にBROGの商品一覧で「入荷」表示、通常価格15,400円・セール価格13,900円を確認（以前は15,400円の表示）。在庫数は不明",
+   "last_checked_at": "2026-12-02T19:00:00+09:00"
+  }
+ ]
+}
