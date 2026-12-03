@@ -765,9 +765,9 @@ function productRowHTML(p) {
   const d2 = `<div class="dc d2 none"><span class="dl">予約・抽選</span>${off ? `<a href="${esc(off)}" target="_blank" rel="noopener">公式 ↗</a>` : '<span class="dd">—</span>'}</div>`;
   return `<details class="rw sr k-rel"><summary>${embHTML(p.card_type)}
     <div class="mid"><div class="bd"><span class="bdg gold">発売予定</span></div><b class="ttl">${esc(p.product_name)}</b>
-      <span class="sub">${esc(DATA.card_names[p.card_type] || p.card_type)}${p.list_price ? ` ・ 希望小売 ${unit[p.price_unit] || ""} ${p.list_price.toLocaleString()}円` : ""}${p.note ? ` ・ ${esc(p.note)}` : ""}</span></div>
+      <span class="sub">${esc(DATA.card_names[p.card_type] || p.card_type)}${p.list_price ? ` ・ 希望小売 ${unit[p.price_unit] || ""} ${p.list_price.toLocaleString()}円` : ""}</span>${p.note ? `<span class="sub">${esc(p.note.split(" / ")[0].slice(0, 70))}${p.note.split(" / ")[0].length > 70 ? "…" : ""}</span>` : ""}</div>
     ${d1}${d2}</summary>
-    <div class="det"><div class="acts"><button type="button" class="link" data-hide="${esc(prodKey(p))}" data-hshop="" data-hprod="${esc(p.product_name)}" data-hcard="${esc(p.card_type)}">この項目を消す</button></div></div></details>`;
+    <div class="det">${p.note ? `<dl><dt>備考</dt><dd>${esc(p.note)}</dd></dl>` : ""}<div class="acts"><button type="button" class="link" data-hide="${esc(prodKey(p))}" data-hshop="" data-hprod="${esc(p.product_name)}" data-hcard="${esc(p.card_type)}">この項目を消す</button></div></div></details>`;
 }
 function renderUpcoming() {
   const ps = productsFor($("f-card").value);
