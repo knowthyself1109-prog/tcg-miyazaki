@@ -39,6 +39,8 @@ def collect_data() -> dict:
     return {
         "built_at": db.iso(db.now()),
         "card_names": db.CARD_NAMES,
+        # 画面のカード種タブ（agents/collector.md の ACTIVE_CARDS と同じ並びにする）
+        "active_cards": ["pokemon", "onepiece", "yugioh", "naruto", "topps"],
         "listings": listings,
         "unverified": unverified,
         "products": products,

@@ -5,29 +5,18 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDGothic:wght@400;700&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
-/* Layout: 駅の発車標。上に黒帯と「次の締切」、本体は締切時刻の時刻表、タブは画面下に固定 */
+/* Layout: ダークな日程表。上に黒帯と「次の締切」、カード種タブ、行ごとに商品＋日付2列、下タブで画面切替 */
 :root{
-  --bg:#f4f4f0; --board:#ffffff; --row:#f8f8f4; --band:#16181b; --band-ink:#f2f2ee;
-  --ink:#16181b; --sub:#5f6670; --line:#dcdcd4;
-  --amber:#a86400; --amber-band:#ffb000; --amber-soft:#fff1d1;
-  --green:#1d7a46; --green-soft:#dff3e6; --red:#b8321f; --red-soft:#fbe4df;
-  --violet:#5b55a8; --violet-soft:#ebeaf8; --done:#7b8592; --done-soft:#ececea;
+  --bg:#0a0e16; --board:#101827; --row:#111a2b; --band:#05070c; --band-ink:#f2f2ee;
+  --ink:#eef2f8; --sub:#98a4b8; --line:#243149;
+  --amber:#f5c542; --amber-band:#ffb000; --amber-soft:#3a2f0a;
+  --green:#56d38a; --green-soft:#12301f; --red:#ff6b6b; --red-soft:#3d1a15;
+  --violet:#a9a3f2; --violet-soft:#25233f; --done:#8a96a3; --done-soft:#22272d;
+  --blue:#6ec3ff; --gold:#f5c542; --redb:#ff5d6c;
   --f-ui:"BIZ UDGothic","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;
   --f-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",monospace;
-  --barh:64px;
+  --barh:64px; color-scheme:dark;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#101214; --board:#16191c; --row:#1b1f23; --band:#000000; --band-ink:#f2f2ee;
-  --ink:#f2f2ee; --sub:#8d949c; --line:#262a30;
-  --amber:#ffb000; --amber-band:#ffb000; --amber-soft:#3a2a05;
-  --green:#56d38a; --green-soft:#12301f; --red:#ff6b5a; --red-soft:#3d1a15;
-  --violet:#a9a3f2; --violet-soft:#25233f; --done:#8a96a3; --done-soft:#22272d; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#101214; --board:#16191c; --row:#1b1f23; --band:#000000; --band-ink:#f2f2ee;
-  --ink:#f2f2ee; --sub:#8d949c; --line:#262a30;
-  --amber:#ffb000; --amber-band:#ffb000; --amber-soft:#3a2a05;
-  --green:#56d38a; --green-soft:#12301f; --red:#ff6b5a; --red-soft:#3d1a15;
-  --violet:#a9a3f2; --violet-soft:#25233f; --done:#8a96a3; --done-soft:#22272d; color-scheme:dark}
 [hidden]{display:none!important}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:15px;line-height:1.6;padding-block:0 calc(var(--barh) + env(safe-area-inset-bottom,0px) + 24px)}
@@ -174,6 +163,69 @@ nav.tabs button[aria-selected="true"]{color:var(--amber-band);box-shadow:inset 0
 nav.tabs .n{font-family:var(--f-mono);font-size:10px}
 @media (min-width:720px){.next .big{font-size:38px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ---- 日程表（カード種タブ・行カード） ---- */
+body{background:radial-gradient(1100px 520px at 50% -180px,#18253f 0,#0a0e16 62%) fixed,#0a0e16}
+.ctabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;position:sticky;top:0;z-index:5;padding:8px 0 6px;background:linear-gradient(var(--bg) 78%,transparent)}
+.ctabs::-webkit-scrollbar{display:none}
+.ctabs button{flex:none;font:inherit;font-size:13.5px;font-weight:800;border:1px solid var(--line);background:var(--board);color:var(--sub);border-radius:999px;padding:7px 14px;cursor:pointer;display:flex;gap:6px;align-items:center}
+.ctabs button[aria-selected="true"]{background:var(--gold);border-color:var(--gold);color:#16181b}
+.ctabs .ct-n{font:800 11px var(--f-mono);background:rgba(255,255,255,.12);border-radius:999px;padding:0 7px}
+.ctabs button[aria-selected="true"] .ct-n{background:rgba(0,0,0,.18)}
+.sh{display:flex;flex-direction:column;gap:7px}
+.sh .top{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;flex-wrap:wrap}
+.sh .kicker{font-size:12px;font-weight:800;background:#2b3548;border-radius:6px;padding:4px 11px;letter-spacing:.04em;align-self:flex-start}
+.sh h2{font-size:clamp(21px,6vw,32px);line-height:1.2;font-weight:800;letter-spacing:.01em;text-wrap:balance}
+.sh .range{font:800 clamp(18px,5.2vw,27px)/1.2 var(--f-ui);color:var(--gold)}
+.sh .range.mute{font-size:14px;color:var(--sub);font-weight:700}
+.legend{display:flex;gap:6px;flex-wrap:wrap}
+.sh .note{font-size:12px;color:var(--sub);border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:rgba(255,255,255,.025)}
+.bdg{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:1px 10px;line-height:1.65;white-space:nowrap}
+.bdg.blue{background:var(--blue);color:#06223a}.bdg.gold{background:var(--gold);color:#2b2200}.bdg.red{background:var(--redb);color:#fff}.bdg.grn{background:var(--green);color:#052a14}.bdg.gray{background:#3a4458;color:#dbe3f0}
+.board.sched{border:0;background:none;display:flex;flex-direction:column;gap:8px}
+.group>.ghead{border-bottom:0;padding:2px 2px 8px}
+.group>.ghead h2{font-size:16px;letter-spacing:.04em}
+.empty{border-radius:10px;border:1px dashed var(--line);background:rgba(255,255,255,.02)}
+details.rw.sr{border:1.5px solid #2d6da8;border-radius:12px;background:linear-gradient(180deg,#0f1a2d,#0c1424);margin:0}
+details.rw.sr:nth-child(even){background:linear-gradient(180deg,#0f1a2d,#0c1424)}
+details.rw.sr.k-rel{border-color:#c79a1f;background:linear-gradient(180deg,#1d1808,#14110a)}
+details.rw.sr.k-jp{border-color:#d34a5a;background:linear-gradient(180deg,#26111a,#170b12)}
+details.rw.sr.k-mine{border-color:#7b6fd6}
+details.rw.sr.closed{opacity:.5}
+details.rw.sr>summary{grid-template-columns:52px minmax(0,1fr) 90px 90px;gap:8px 10px;padding:10px;align-items:center;grid-template-areas:"emb mid d1 d2"}
+.emb{grid-area:emb;width:52px;height:64px;border-radius:7px;display:flex;align-items:center;justify-content:center;text-align:center;font:800 11px/1.15 var(--f-ui);color:#fff;border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 0 12px rgba(0,0,0,.35);overflow:hidden}
+.mid{grid-area:mid;min-width:0;display:flex;flex-direction:column;gap:3px}
+.mid .bd{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.mid .ttl{font-size:15px;line-height:1.35;overflow-wrap:anywhere;font-weight:800}
+.mid .ttl a{color:inherit}
+.mid .sub{font-size:12px;color:var(--sub);overflow-wrap:anywhere}
+.mid .tags{display:flex;flex-wrap:wrap;gap:4px}
+.bd .stt{display:inline-block;width:auto;padding:1px 9px;border-radius:999px;font-size:10.5px}
+.dc{border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.035);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6px 4px;min-height:70px;gap:1px;min-width:0}
+.dc.d1{grid-area:d1}.dc.d2{grid-area:d2}
+.dc .dl{font-size:10px;color:var(--sub);letter-spacing:.06em}
+.dc .dd{font:800 20px/1.1 var(--f-mono)}
+.dc .dw{font:600 12px var(--f-mono);color:#cfd8e6}
+.dc .cdn{font-size:11px;font-weight:800;color:var(--gold)}
+.dc.hot{border-color:var(--redb)}.dc.hot .cdn{color:var(--redb)}
+.dc.none .dd{font:800 13px/1.3 var(--f-ui);color:#7d889c}
+.dc.gold{border-color:#c79a1f}.dc.gold .dd{color:var(--gold)}
+.dc a{color:var(--blue);font-weight:800;font-size:13px}
+details.rw.sr .det{padding:0 12px 12px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.tile{font:inherit;text-align:left;color:var(--ink);cursor:pointer;border:1.5px solid #2d6da8;background:linear-gradient(180deg,#0f1a2d,#0c1424);border-radius:12px;padding:10px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 10px;align-items:center}
+.tile .emb{grid-area:auto;width:44px;height:54px;font-size:9.5px}
+.tile b{font-size:16px;font-weight:800}
+.tile .nums{display:flex;gap:9px;flex-wrap:wrap;font-size:11px;color:var(--sub);margin-top:2px}
+.tile .nums span b{font:800 16px var(--f-mono);color:var(--ink);margin-right:2px}
+.tile .nx{grid-column:1/-1;font-size:11.5px;color:var(--gold);overflow-wrap:anywhere}
+.foot{font-size:11.5px;color:var(--sub);line-height:1.7;border-top:1px solid var(--line);padding-top:10px}
+.next{border-radius:12px;background:linear-gradient(180deg,#1d1808,#14110a);border-color:#c79a1f}
+@media (max-width:560px){
+  details.rw.sr>summary{grid-template-columns:52px minmax(0,1fr) minmax(0,1fr);grid-template-areas:"emb mid mid" "d1 d1 d2"}
+  .dc{min-height:60px}
+  .dc .dd{font-size:18px}
+}
 </style>
 
 <header class="band"><div class="in"><h1>宮崎トレカ抽選帳</h1><span class="now" id="built"></span></div></header>
@@ -182,8 +234,10 @@ nav.tabs .n{font-family:var(--f-mono);font-size:10px}
   <div id="view-list" style="display:flex;flex-direction:column;gap:16px">
     <div id="next"></div>
     <div class="counts" id="today"></div>
-    <div class="filters">
-      <select id="f-card" aria-label="カード種"></select>
+    <div class="ctabs" id="ctabs" role="tablist" aria-label="カード種"></div>
+    <div class="sh" id="sched-head"></div>
+    <div class="filters" id="filters">
+      <select id="f-card" aria-label="カード種" hidden></select>
       <select id="f-type" aria-label="販売方法">
         <option value="">販売方法：すべて</option><option value="lottery">抽選</option><option value="first_come">先着</option><option value="restock">再販</option><option value="store">店頭</option>
       </select>
@@ -193,11 +247,13 @@ nav.tabs .n{font-family:var(--f-mono);font-size:10px}
       <select id="f-city" aria-label="市町村"></select>
       <label><input type="checkbox" id="f-closed"> 終了も表示</label>
     </div>
+    <section class="group" id="home"></section>
     <section class="group" id="g-store"></section>
     <section class="group" id="g-online"></section>
     <section class="group" id="g-upcoming"></section>
     <section class="group" id="g-topps" hidden></section>
     <p class="dbnote" id="marks-note"></p>
+    <div class="foot" id="sched-foot"></div>
   </div>
 
   <div id="view-hist" hidden style="display:flex;flex-direction:column;gap:12px">
@@ -259,7 +315,7 @@ nav.tabs .n{font-family:var(--f-mono);font-size:10px}
 </main>
 
 <nav class="tabs" role="tablist" aria-label="画面の切り替え">
-  <button role="tab" id="tab-list" aria-selected="true" data-view="list"><b>◷</b>締切</button>
+  <button role="tab" id="tab-list" aria-selected="true" data-view="list"><b>◈</b>ホーム</button>
   <button role="tab" id="tab-hist" aria-selected="false" data-view="hist"><b>✓</b><span>履歴 <span class="n" id="hist-n"></span></span></button>
   <button role="tab" id="tab-unv" aria-selected="false" data-view="unv"><b>?</b><span>未確認 <span class="n" id="unv-n"></span></span></button>
   <button role="tab" id="tab-stores" aria-selected="false" data-view="stores"><b>⌂</b>店リスト</button>
@@ -276,6 +332,17 @@ const safeUrl = (u) => /^https?:\/\//.test(u || "") ? u : null;
 const NOW = new Date();
 const H = 3600e3;
 const TYPE = {lottery:"抽選", first_come:"先着", restock:"再販", store:"店頭"};
+const ACTIVE = DATA.active_cards || ["pokemon", "onepiece", "yugioh", "naruto", "topps"];
+const SHORT = {pokemon: "ポケモン", onepiece: "ワンピース", yugioh: "遊戯王", naruto: "ナルト", topps: "Topps", gundam: "ガンダム", dbfw: "DBFW"};
+const EMB = {
+  pokemon: {t: "POKÉ<br>MON", c: "linear-gradient(135deg,#ffcb05,#3b5ba7)"},
+  onepiece: {t: "ONE<br>PIECE", c: "linear-gradient(135deg,#e53935,#7a1010)"},
+  yugioh: {t: "遊戯王", c: "linear-gradient(135deg,#7e57c2,#2a1a5e)"},
+  naruto: {t: "NARUTO", c: "linear-gradient(135deg,#ff9800,#bf360c)"},
+  topps: {t: "Topps", c: "linear-gradient(135deg,#d32f2f,#1e3a8a)"},
+};
+const embHTML = (c) => { const e = EMB[c] || {t: esc((SHORT[c] || c).slice(0, 4)), c: "linear-gradient(135deg,#556,#223)"}; return `<div class="emb" style="background:${e.c}"><span>${e.t}</span></div>`; };
+let cardTab = "home";
 const VERIFY = {ok:"一次情報と一致", mismatch:"要目視（自動照合で一致せず）", blocked:"自動確認不可", unreachable:"開けなかった"};
 
 // 表示は常に日本時間
@@ -510,6 +577,12 @@ function filtered() {
   });
 }
 
+function dateCell(cls, label, s, extra = "") {
+  const P = JPARTS(s);
+  const midnight = P.hour === "00" && P.minute === "00";
+  return `<div class="dc ${cls}"><span class="dl">${label}</span><span class="dd">${P.month}/${P.day}</span><span class="dw">(${P.weekday})${midnight ? "" : " " + P.hour + ":" + P.minute}</span>${extra}</div>`;
+}
+const noneCell = (cls, label, text) => `<div class="dc ${cls} none"><span class="dl">${label}</span><span class="dd">${text}</span></div>`;
 function itemHTML(it) {
   const st = it.mine === "memo" ? {key: "open", label: "店頭で確認"} : stateOf(it);
   const isNew = NOW - new Date(it.first_seen_at) < 24 * H;
@@ -520,22 +593,31 @@ function itemHTML(it) {
   const m = marks[it.id];
   const MK = {applied: "応募済", won: "当選", lost: "落選"};
   const btn = (k, label) => `<button type="button" data-mark="${k}" data-id="${esc(it.id)}" aria-pressed="${!!m}">${label}</button>`;
-  const P = it.end_at ? JPARTS(it.end_at) : null;
-  const time = it.mine === "memo" ? `<div class="tm plain">${JPARTS(it.last_checked_at).hour}:${JPARTS(it.last_checked_at).minute}<small>${fmt(it.last_checked_at, false)}見た</small></div>`
-    : P ? `<div class="tm">${P.hour}:${P.minute}<small>${P.month}/${P.day}(${P.weekday})</small></div>` : `<div class="tm plain">--:--<small>締切未定</small></div>`;
-  const cd = it.end_at && st.key !== "done" && st.key !== "wait" ? `<small>${left(it.end_at)}</small>` : (st.key === "wait" && it.start_at ? `<small>${fmt(it.start_at, false)}〜</small>` : "");
-  return `<details class="rw ${st.key === "done" ? "closed" : ""}">
-    <summary>${time}
-      <div class="wh"><b>${esc(it.shop)}</b><span class="p">${esc(it.product_name)} ・ ${price}</span>
-        <span class="tags"><span class="tag">${esc(DATA.card_names[it.card_type] || it.card_type)}</span><span class="tag">${TYPE[it.sale_type] || ""}</span>
+  const stock = it.status === "in_stock" && it.mine !== "memo";
+  const kind = it.mine === "memo" ? "k-mine" : stock ? "k-rel" : it.pickup === "store" ? "k-jp" : "k-pre";
+  const hot = it.end_at && st.key !== "done" && st.key !== "wait" && new Date(it.end_at) - NOW < 48 * H;
+  let d1;
+  if (it.mine === "memo") d1 = dateCell("", "見た日", it.last_checked_at);
+  else if (stock) d1 = `<div class="dc d1 gold"><span class="dl">状況</span><span class="dd" style="font-size:17px">入荷</span><span class="dw">${ago(it.last_checked_at)}確認</span></div>`;
+  else if (st.key === "wait" && it.start_at) d1 = dateCell("d1", "受付開始", it.start_at);
+  else if (it.end_at) d1 = dateCell("d1" + (hot ? " hot" : ""), "締切", it.end_at, st.key === "done" ? "" : `<span class="cdn">${left(it.end_at)}</span>`);
+  else d1 = noneCell("d1", "締切", "未定");
+  if (!d1.includes('class="dc d1')) d1 = d1.replace('class="dc ', 'class="dc d1 ');
+  const d2 = it.result_at ? dateCell("d2", "当選発表", it.result_at) : noneCell("d2", "当選発表", "未発表");
+  const badge = stock ? '<span class="bdg gold">販売中</span>' : `<span class="bdg blue">${TYPE[it.sale_type] || "受付"}</span>`;
+  const stt = st.key === "done" || st.key === "soon" || st.key === "wait" || st.key === "warn" ? `<span class="stt st-${st.key}">${st.label}</span>` : "";
+  return `<details class="rw sr ${kind} ${st.key === "done" ? "closed" : ""}">
+    <summary>${embHTML(it.card_type)}
+      <div class="mid"><div class="bd">${badge}${it.pickup === "store" ? '<span class="bdg red">宮崎県内</span>' : ""}${stt}${isNew && !it.mine ? '<span class="bdg grn">新着</span>' : ""}</div>
+        <b class="ttl">${esc(it.product_name)}</b>
+        <span class="sub">${esc(it.shop)} ・ ${price}${st.key === "wait" && it.end_at ? ` ・ 締切 ${esc(fmt(it.end_at))}` : ""}</span>
+        <span class="tags">${cardTab === "home" ? `<span class="tag">${esc(DATA.card_names[it.card_type] || it.card_type)}</span>` : ""}
         ${isForm(it.source_url) || isForm(it.apply_url) ? '<span class="tag warn">Googleフォーム</span>' : ""}
         <span class="tag">${it.pickup === "store" ? "店頭受取" : "配送"}</span>
-        ${it.result_at && st.key !== "done" ? `<span class="tag">発表 ${esc(fmtResult(it.result_at))}</span>` : (it.result_at && marks[it.id] === "applied" ? `<span class="tag">発表 ${esc(fmtResult(it.result_at))}</span>` : "")}
-        ${isNew && !it.mine ? '<span class="tag new">新着</span>' : ""}
         ${it.mine ? `<span class="tag mine">${it.mine === "memo" ? "自分のメモ" : it.from_unv ? "未確認→自分で確認" : "自分で追加"}</span>` : ""}
         ${stale(it) ? '<span class="tag warn">要確認</span>' : ""}${it.memo_old ? '<span class="tag warn">古い情報</span>' : ""}
         ${m ? `<span class="mk">● ${MK[m]}</span>` : ""}</span></div>
-      <div class="stt st-${st.key}">${st.label}${cd}</div>
+      ${d1}${d2}
     </summary>
     <div class="det">
       <dl>
@@ -560,7 +642,7 @@ function itemHTML(it) {
 
 function renderGroup(el, title, items, emptyText) {
   el.innerHTML = `<div class="ghead"><h2>${title}</h2><span class="count">${items.length}件</span></div>` +
-    (items.length ? `<div class="cap"><span>締切</span><span>店・商品</span><span>状態</span></div><div class="board">${items.map(itemHTML).join("")}</div>` : `<div class="empty">${emptyText}</div>`);
+    (items.length ? `<div class="board sched">${items.map(itemHTML).join("")}</div>` : `<div class="empty">${emptyText}</div>`);
 }
 
 // ---- 応募履歴（「応募済み」を押したものの当落とメモ） ----
@@ -598,32 +680,99 @@ function renderHistory() {
   }).join("") + "</div>" : `<div class="empty">${rows.length ? "この条件の履歴はありません。" : "まだ応募履歴はありません。「締切」タブで抽選を開き、応募したら「応募済み」を押してください。"}</div>`);
 }
 
+function renderCtabs() {
+  const vis = visibleListings().filter((it) => !it.memo_old && stateOf(it).key !== "done");
+  const tabs = [["home", "ホーム", ""], ...ACTIVE.map((k) => [k, SHORT[k] || DATA.card_names[k] || k, vis.filter((it) => it.card_type === k).length])];
+  $("ctabs").innerHTML = tabs.map(([k, label, n]) => `<button type="button" role="tab" data-ctab="${k}" aria-selected="${k === cardTab}">${esc(label)}${n === "" ? "" : `<span class="ct-n">${n}</span>`}</button>`).join("");
+}
+function setTab(k) {
+  cardTab = k === "home" || ACTIVE.includes(k) ? k : "home";
+  $("f-card").value = cardTab === "home" ? "" : cardTab;
+  saveUi(); renderCtabs(); renderList(); renderStores();
+  window.scrollTo({top: 0});
+}
+const dayLabel = (d) => { const P = JPARTS(d.toISOString()); return `${P.month}/${P.day} (${P.weekday})`; };
+const releaseDate = (p) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(p.release_date || ""); return m ? new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], 3)) : null; };
+function renderSchedHead(rows, prods) {
+  const home = cardTab === "home";
+  const name = home ? "宮崎トレカ抽選帳" : DATA.card_names[cardTab] || cardTab;
+  let range;
+  if (home) range = `${dayLabel(NOW)} 時点のまとめ`;
+  else {
+    const ds = [...rows.filter((r) => r.end_at && stateOf(r).key !== "done").map((r) => new Date(r.end_at)), ...prods.map(releaseDate).filter(Boolean)].sort((a, b) => a - b);
+    range = ds.length ? (ds.length > 1 && dayLabel(ds[0]) !== dayLabel(ds[ds.length - 1]) ? `${dayLabel(ds[0])} ～ ${dayLabel(ds[ds.length - 1])}` : dayLabel(ds[0])) : "いま確認できている受付・発売予定はありません";
+  }
+  const noDate = !home && /^いま/.test(range);
+  $("sched-head").innerHTML = `<span class="kicker">${home ? "ホーム" : "抽選・販売スケジュール"}</span>
+    <div class="top"><div><h2>${esc(name)}</h2><div class="range${noDate ? " mute" : ""}">${esc(range)}</div></div>
+    <div class="legend"><span class="bdg blue">抽選・先着</span><span class="bdg gold">販売中・発売</span><span class="bdg red">宮崎県内</span></div></div>
+    <div class="note">日時はすべて日本時間 ・ 価格は店の表示どおり ・ 一次情報（店の公式ページ）で確認できたものだけを載せています</div>`;
+  const b = JPARTS(DATA.built_at);
+  $("sched-foot").innerHTML = `${NOW.getFullYear()}年${b.month}月${b.day}日 ${b.hour}:${b.minute} 時点 ・ 各店・各社の公式発表（変更の可能性あり）<br>青＝抽選・先着の受付 ／ 金＝販売中・発売予定 ／ 赤＝宮崎県内の店で受取<br>一次情報で裏が取れていないものは「未確認」タブに分けています。`;
+}
+function productsFor(card) {
+  const hidp = hiddenItems();
+  return (DATA.products || []).filter((p) => (!card || p.card_type === card) && !hidp.has(prodKey(p)));
+}
+function renderHome() {
+  const vis = visibleListings().filter((it) => !it.memo_old);
+  const tiles = ACTIVE.map((k) => {
+    const live = vis.filter((it) => it.card_type === k && stateOf(it).key !== "done");
+    const nxt = live.filter((it) => it.end_at && stateOf(it).key !== "wait" && stateOf(it).key !== "done").sort((a, b) => new Date(a.end_at) - new Date(b.end_at))[0];
+    return `<button type="button" class="tile" data-tab="${k}">${embHTML(k)}<div><b>${esc(SHORT[k] || k)}</b>
+      <div class="nums"><span><b>${live.length}</b>受付中</span><span><b>${productsFor(k).length}</b>発売予定</span><span><b>${unvList().filter((u) => u.card_type === k).length}</b>未確認</span></div></div>
+      ${nxt ? `<div class="nx">次の締切 ${esc(fmt(nxt.end_at))} ${esc(nxt.shop)}</div>` : ""}</button>`;
+  }).join("");
+  const soon = vis.filter((it) => {
+    const s = stateOf(it);
+    if (s.key === "done") return false;
+    return it.status === "in_stock" || (it.end_at && new Date(it.end_at) - NOW < 14 * 24 * H);
+  }).sort((a, b) => (new Date(a.end_at || 8e15)) - (new Date(b.end_at || 8e15))).slice(0, 8);
+  const rel = productsFor("").filter((p) => { const d = releaseDate(p); return d && d - NOW < 45 * 24 * H; }).sort((a, b) => releaseDate(a) - releaseDate(b)).slice(0, 8);
+  $("home").innerHTML = `<div class="tiles">${tiles}</div>
+    <div class="group" id="home-soon" style="margin-top:14px"></div><div class="group" id="home-rel" style="margin-top:14px"></div>`;
+  renderGroup($("home-soon"), "近日の締切・販売中", soon, "2週間以内に締切の抽選や、いま買える在庫はありません。カードのタブで全体を見られます。");
+  $("home-rel").innerHTML = `<div class="ghead"><h2>近日発売（45日以内）</h2><span class="count">${rel.length}件</span></div>` +
+    (rel.length ? `<div class="board sched">${rel.map((p) => productRowHTML(p)).join("")}</div>` : '<div class="empty">45日以内に発売の商品は登録されていません。</div>');
+}
 function renderList() {
-  const rows = filtered();
+  const home = cardTab === "home";
+  $("home").hidden = !home;
+  $("filters").hidden = home;
+  const rows = home ? [] : filtered();
+  const prods = home ? [] : productsFor(cardTab);
+  renderSchedHead(rows, prods);
+  ["g-store", "g-online", "g-upcoming"].forEach((id) => { if (home) $(id).hidden = true; });
+  if (home) { renderHome(); return; }
   const pickup = $("f-pickup").value;
   $("g-store").hidden = pickup === "online";
   $("g-online").hidden = pickup === "store" || !!$("f-city").value;
-  renderGroup($("g-store"), "宮崎県内の店", rows.filter((r) => r.pickup === "store"),
+  $("g-upcoming").hidden = false;
+  renderGroup($("g-store"), "宮崎県内の店で受取", rows.filter((r) => r.pickup === "store"),
     "いま一次情報で確認できた県内の店の抽選はありません。「未確認」タブに、裏が取れていない県内の情報があります。");
   renderGroup($("g-online"), "通販・アプリ（全国から応募）", rows.filter((r) => r.pickup === "online"), "条件に合う抽選・販売はありません。");
   renderUpcoming();
 }
 
 // ---- これから発売（公式サイトで確認した発売予定。予約・抽選が始まったら上の一覧に出る） ----
-function renderUpcoming() {
-  const card = $("f-card").value;
-  const hidp = hiddenItems();
-  const ps = (DATA.products || []).filter((p) => (!card || p.card_type === card) && !hidp.has(prodKey(p)));
+function productRowHTML(p) {
   const unit = {pack: "1パック", deck: "1個", box: "1BOX", set: "1セット"};
   const W = "日月火水木金土";
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(p.release_date || "");
+  const d1 = m ? `<div class="dc d1 gold"><span class="dl">発売日</span><span class="dd">${+m[2]}/${+m[3]}</span><span class="dw">(${W[new Date(+m[1], +m[2] - 1, +m[3]).getDay()]}) ${m[1]}</span></div>`
+               : noneCell("d1", "発売日", esc((p.release_date || "未発表").replace(/（.*$/, "")));
+  const off = safeUrl(p.official_url);
+  const d2 = `<div class="dc d2 none"><span class="dl">予約・抽選</span>${off ? `<a href="${esc(off)}" target="_blank" rel="noopener">公式 ↗</a>` : '<span class="dd">—</span>'}</div>`;
+  return `<details class="rw sr k-rel"><summary>${embHTML(p.card_type)}
+    <div class="mid"><div class="bd"><span class="bdg gold">発売予定</span></div><b class="ttl">${esc(p.product_name)}</b>
+      <span class="sub">${esc(DATA.card_names[p.card_type] || p.card_type)}${p.list_price ? ` ・ 希望小売 ${unit[p.price_unit] || ""} ${p.list_price.toLocaleString()}円` : ""}${p.note ? ` ・ ${esc(p.note)}` : ""}</span></div>
+    ${d1}${d2}</summary>
+    <div class="det"><div class="acts"><button type="button" class="link" data-hide="${esc(prodKey(p))}" data-hshop="" data-hprod="${esc(p.product_name)}" data-hcard="${esc(p.card_type)}">この項目を消す</button></div></div></details>`;
+}
+function renderUpcoming() {
+  const ps = productsFor($("f-card").value);
   $("g-upcoming").innerHTML = `<div class="ghead"><h2>これから発売</h2><span class="count">${ps.length}件</span></div>` +
-    (ps.length ? `<div class="cap"><span>発売日</span><span>商品</span><span></span></div><div class="board">` + ps.map((p) => {
-      const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(p.release_date || "");
-      const date = m ? `<div class="tm plain">${+m[2]}/${+m[3]}<small>${m[1]}(${W[new Date(+m[1], +m[2] - 1, +m[3]).getDay()]})</small></div>`
-                     : `<div class="tm plain" style="font-size:12.5px">${esc((p.release_date || "未発表").replace(/（.*$/, ""))}</div>`;
-      const name = safeUrl(p.official_url) ? `<a href="${esc(p.official_url)}" target="_blank" rel="noopener">${esc(p.product_name)}</a>` : esc(p.product_name);
-      return `<details class="rw"><summary>${date}<div class="wh"><b>${name}</b><span class="p">${esc(DATA.card_names[p.card_type] || p.card_type)}${p.list_price ? ` ・ 希望小売 ${unit[p.price_unit] || ""} ${p.list_price.toLocaleString()}円` : ""}</span>${p.note ? `<span class="p">${esc(p.note)}</span>` : ""}</div><div class="stt st-wait">発売</div></summary><div class="det"><div class="acts"><button type="button" class="link" data-hide="${esc(prodKey(p))}" data-hshop="" data-hprod="${esc(p.product_name)}" data-hcard="${esc(p.card_type)}">この項目を消す</button></div></div></details>`;
-    }).join("") + "</div>" : '<div class="empty">発売予定の商品はありません。</div>');
+    (ps.length ? `<div class="board sched">${ps.map((p) => productRowHTML(p)).join("")}</div>` : '<div class="empty">発売予定の商品はありません。</div>');
 }
 
 function renderToday() {
@@ -796,7 +945,7 @@ function renderLog() {
   }).join("");
 }
 
-function renderAll() { renderToday(); renderList(); renderHistory(); renderUnv(); renderStores(); renderMyEntries(); }
+function renderAll() { renderToday(); renderCtabs(); renderList(); renderHistory(); renderUnv(); renderStores(); renderMyEntries(); }
 
 // ---- 店リスト：自分で追加した店・通販の取扱店 ----
 function renderMyStores() {
@@ -960,11 +1109,13 @@ function setupFilters() {
   ["f-card", "f-type", "f-pickup", "f-city", "f-closed"].forEach((id) => $(id).addEventListener("change", () => { renderList(); renderStores(); saveUi(); }));
   try {
     const ui = JSON.parse(localStorage.getItem("tcg-ui") || "{}");
-    ["f-card", "f-type", "f-pickup", "f-city"].forEach((id) => { if (ui[id] != null) $(id).value = ui[id]; });
+    ["f-type", "f-pickup", "f-city"].forEach((id) => { if (ui[id] != null) $(id).value = ui[id]; });
+    if (ui.tab === "home" || ACTIVE.includes(ui.tab)) cardTab = ui.tab;
+    $("f-card").value = cardTab === "home" ? "" : cardTab;
   } catch (e) {}
 }
 function saveUi() {
-  try { localStorage.setItem("tcg-ui", JSON.stringify(Object.fromEntries(["f-card", "f-type", "f-pickup", "f-city"].map((id) => [id, $(id).value])))); } catch (e) {}
+  try { localStorage.setItem("tcg-ui", JSON.stringify({...Object.fromEntries(["f-type", "f-pickup", "f-city"].map((id) => [id, $(id).value])), tab: cardTab})); } catch (e) {}
 }
 
 const VIEWS = ["list", "hist", "unv", "stores", "add", "log"];
@@ -974,6 +1125,8 @@ function show(view) {
 }
 document.querySelectorAll("nav.tabs button").forEach((b) => b.addEventListener("click", () => { show(b.dataset.view); if (location.hash !== "#" + b.dataset.view) history.replaceState(null, "", "#" + b.dataset.view); }));
 document.addEventListener("click", (e) => {
+  const ct = e.target.closest("button[data-ctab], button[data-tab]");
+  if (ct) { setTab(ct.dataset.ctab || ct.dataset.tab); return; }
   const rb = e.target.closest("button[data-region]");
   if (rb) { storeRegion = storeRegion === rb.dataset.region ? "" : rb.dataset.region; renderStores(); return; }
   if (e.target.closest("button[data-famima]")) {
