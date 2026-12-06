@@ -269,13 +269,15 @@ details.rw.sr .det{padding:0 12px 12px}
   </div>
 
   <div id="view-stores" hidden style="display:flex;flex-direction:column;gap:16px">
-    <p class="lead" id="stores-head"></p>
+    <section class="group" id="region-tabs"></section>
+    <section class="group" id="topps-stores"></section>
+    <section class="group"><div class="ghead"><h2 id="stores-title">宮崎県内の店</h2><span class="count" id="stores-n"></span></div><div id="stores-list"></div></section>
     <section class="group" id="my-stores"></section>
     <section class="group" id="online-shops"></section>
     <section class="group" id="topps-links"></section>
-    <section class="group"><div class="ghead"><h2>宮崎県内の店</h2><span class="count" id="stores-n"></span></div><div id="stores-list"></div></section>
-    <section class="group" id="hidden-stores"></section>
     <section class="group"><div class="ghead"><h2>チェーンの県内店舗</h2></div><div class="panel tablewrap"><table id="chains"></table></div></section>
+    <p class="lead" id="stores-head"></p>
+    <details class="group" id="hidden-stores"></details>
   </div>
 
   <div id="view-add" hidden style="display:flex;flex-direction:column;gap:14px">
@@ -916,20 +918,25 @@ function renderStores() {
   visible.forEach((s) => { (by[s.city] = by[s.city] || []).push(s); });
   const order = ["宮崎市", "都城市", "延岡市", "日向市", "日南市", "小林市", "西都市", "高鍋町", "国富町", "高千穂町"];
   const cities = Object.keys(by).sort((a, b) => (order.indexOf(a) + 99) % 99 - (order.indexOf(b) + 99) % 99);
-  if (storeRegion && !by[storeRegion]) storeRegion = "";
-  $("stores-n").textContent = `${visible.length}店`;
-  const chips = `<div class="chips" style="gap:6px;padding:8px 0">${cities.map((c) => `<button type="button" class="regbtn" data-region="${esc(c)}" aria-pressed="${c === storeRegion}">${esc(c)} <span class="mono">${by[c].length}</span></button>`).join("")}</div>`;
-  const list = storeRegion ? `<div class="panel" style="border-top:1px solid var(--line)">
-    ${by[storeRegion].sort((a, b) => (a.kind === "card_shop" ? 0 : 1) - (b.kind === "card_shop" ? 0 : 1)).map((s) => `
+  if (!storeRegion || !by[storeRegion]) storeRegion = cities[0] || "";
+  $("region-tabs").innerHTML = `<div class="ghead"><h2>地域</h2><span class="count">${visible.length}店</span></div><div class="chips" style="gap:6px;padding:8px 0">${cities.map((c) => `<button type="button" class="regbtn" data-region="${esc(c)}" aria-pressed="${c === storeRegion}">${esc(c)} <span class="mono">${by[c].length}</span></button>`).join("")}</div>`;
+  const storeHTML = (s, showCity) => `
       <div class="store">
-        <div class="row"><span class="nm">${safeUrl(s.official_page) ? `<a href="${esc(s.official_page)}" target="_blank" rel="noopener">${esc(s.name)}</a>` : esc(s.name)}</span>${s.kind === "card_shop" ? '<span class="tag">カードショップ</span>' : ""}</div>
+        <div class="row"><span class="nm">${safeUrl(s.official_page) ? `<a href="${esc(s.official_page)}" target="_blank" rel="noopener">${esc(s.name)}</a>` : esc(s.name)}</span>${s.kind === "card_shop" ? '<span class="tag">カードショップ</span>' : ""}${showCity ? `<span class="tag">${esc(s.city)}</span>` : ""}</div>
         <div class="small muted">${esc(s.address)}</div>
         <div class="chips">${chipsHTML("m:" + s.id, s.card_types) || '<span class="small muted">トレカ取扱は公式リストで未確認</span>'}</div>
         ${s.note ? `<div class="small muted">${esc(s.note)}</div>` : ""}
         ${s.chain === "ファミリーマート" || s.chain === "ローソン" ? `<div><button type="button" class="link restore" data-famima="${esc(s.name)}" style="font-size:12px">この店の在庫を記録する</button></div>` : ""}
         ${editorHTML("m:" + s.id, s.card_types)}
-      </div>`).join("")}</div>` : `<div class="empty">地域を選ぶと、その地域の店が出ます。</div>`;
-  $("stores-list").innerHTML = chips + list;
+      </div>`;
+  // トップス取扱店（地域タブの直下）
+  const tp = DATA.stores.filter((s) => !isHidden("m:" + s.id) && cardsOf("m:" + s.id, s.card_types).includes("topps"));
+  const tpOrdered = tp.sort((a, b) => (order.indexOf(a.city) + 99) % 99 - (order.indexOf(b.city) + 99) % 99);
+  $("topps-stores").innerHTML = `<div class="ghead"><h2>トップス取扱店</h2><span class="count">${tpOrdered.length}店</span></div>` +
+    (tpOrdered.length ? '<div class="panel">' + tpOrdered.map((s) => storeHTML(s, true)).join("") + "</div>" : '<div class="empty">公式リストで取扱を確認できた県内の店はまだありません。通販の取扱店は下にあります。</div>');
+  $("stores-title").textContent = (storeRegion || "宮崎県内") + "の店";
+  $("stores-n").textContent = `${(by[storeRegion] || []).length}店`;
+  $("stores-list").innerHTML = storeRegion ? `<div class="panel">${by[storeRegion].sort((a, b) => (a.kind === "card_shop" ? 0 : 1) - (b.kind === "card_shop" ? 0 : 1)).map((s) => storeHTML(s, false)).join("")}</div>` : '<div class="empty">該当する店がありません。</div>';
   renderHidden();
   $("chains").innerHTML = "<tr><th>チェーン</th><th>県内</th><th>メモ</th></tr>" +
     DATA.chains.map((c) => `<tr><td>${esc(c.chain)}</td><td>${esc(c.miyazaki)}</td><td class="muted">${esc(c.note)}</td></tr>`).join("");
@@ -980,7 +987,8 @@ function renderHidden() {
   (DATA.shops_online || []).forEach((s) => { names["o:" + s.id] = s.name + "（通販）"; });
   (DATA.topps_physical || []).forEach((s) => { names["t:" + s.id] = s.name + "（Topps実績）"; });
   const hid = Object.keys(edits).filter((k) => isHidden(k) && names[k]);
-  $("hidden-stores").innerHTML = hid.length ? `<div class="ghead"><h2>リストから消した店</h2><span class="count">${hid.length}件</span></div><div class="panel">` +
+  $("hidden-stores").hidden = !hid.length;
+  $("hidden-stores").innerHTML = hid.length ? `<summary class="ghead" style="cursor:pointer"><h2>消したリスト</h2><span class="count">${hid.length}件・タップで開く</span></summary><div class="panel">` +
     hid.map((k) => `<div class="store"><div class="row"><span class="nm">${esc(names[k])}</span><button type="button" class="link restore" data-restore="${esc(k)}" style="margin-left:auto">一覧に戻す</button></div></div>`).join("") + "</div>" : "";
 }
 async function onEditorClick(e) {
@@ -1128,7 +1136,7 @@ document.addEventListener("click", (e) => {
   const ct = e.target.closest("button[data-ctab], button[data-tab]");
   if (ct) { setTab(ct.dataset.ctab || ct.dataset.tab); return; }
   const rb = e.target.closest("button[data-region]");
-  if (rb) { storeRegion = storeRegion === rb.dataset.region ? "" : rb.dataset.region; renderStores(); return; }
+  if (rb) { storeRegion = rb.dataset.region; renderStores(); return; }
   if (e.target.closest("button[data-famima]")) {
     const r = document.querySelector('input[name="kind"][value="memo"]'); r.checked = true; r.dispatchEvent(new Event("change"));
     $("a-card").value = "topps"; $("a-shop").value = e.target.closest("button[data-famima]").dataset.famima || "ファミリーマート "; if (!$("a-product").value) $("a-product").value = "Topps野球カード";
