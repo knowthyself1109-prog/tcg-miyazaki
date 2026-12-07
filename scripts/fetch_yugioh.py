@@ -35,6 +35,8 @@ def parse(code, t):
     p = re.search(r"([\d,]+)円（本体", after)
     item = {"card_type": "yugioh", "product_name": name, "release_date": date,
             "official_url": f"{BASE}products/{code}/"}
+    og = re.search(r'property="og:image"\s+content="([^"]+)"', t)
+    if og: item["image_url"] = og.group(1)
     if p: item["list_price"] = int(p.group(1).replace(",", ""))
     return item
 

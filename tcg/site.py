@@ -58,8 +58,14 @@ def collect_data() -> dict:
         "SELECT card_type, product_name, product_code, list_price, price_unit, release_date, official_url, note, image_url FROM products "
         "WHERE release_date IS NULL OR release_date >= ? OR release_date NOT GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]*' "
         "ORDER BY release_date", (today,)).fetchall()]
+    # 画像は商品ごとにまとめて1回だけ載せる（発売予定の行にも、抽選・販売の行にも名前で引く）。過去の商品の画像も、抽選の行に使うため残す
+    product_images = []
+    for r in con.execute("SELECT card_type, product_name, image_url FROM products WHERE image_url IS NOT NULL").fetchall():
+        img = _thumb(r["image_url"])
+        if img:
+            product_images.append({"card_type": r["card_type"], "name": r["product_name"], "image": img})
     for p in products:
-        p["image"] = _thumb(p.pop("image_url", None))
+        p.pop("image_url", None)
     runs = [dict(r) for r in con.execute("SELECT kind, card_type, started_at, stats FROM runs ORDER BY id DESC LIMIT 20").fetchall()]
     return {
         "built_at": db.iso(db.now()),
@@ -69,6 +75,7 @@ def collect_data() -> dict:
         "listings": listings,
         "unverified": unverified,
         "products": products,
+        "product_images": product_images,
         "stores": [
             {k: s[k] for k in ("id", "kind", "chain", "name", "city", "address", "official_page", "card_types", "note")}
             for s in stores_doc["stores"]

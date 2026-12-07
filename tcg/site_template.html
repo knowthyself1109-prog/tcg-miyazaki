@@ -617,7 +617,7 @@ function itemHTML(it) {
   const badge = stock ? '<span class="bdg gold">販売中</span>' : `<span class="bdg blue">${TYPE[it.sale_type] || "受付"}</span>`;
   const stt = st.key === "done" || st.key === "soon" || st.key === "wait" || st.key === "warn" ? `<span class="stt st-${st.key}">${st.label}</span>` : "";
   return `<details class="rw sr ${kind} ${st.key === "done" ? "closed" : ""}">
-    <summary>${embHTML(it.card_type)}
+    <summary>${picOrEmb(it.card_type, it.product_name)}
       <div class="mid"><div class="bd">${badge}${it.pickup === "store" ? '<span class="bdg red">宮崎県内</span>' : ""}${stt}${isNew && !it.mine ? '<span class="bdg grn">新着</span>' : ""}</div>
         <b class="ttl">${esc(it.product_name)}</b>
         <span class="sub">${esc(it.shop)} ・ ${price}${st.key === "wait" && it.end_at ? ` ・ 締切 ${esc(fmt(it.end_at))}` : ""}</span>
@@ -720,6 +720,14 @@ function renderSchedHead(rows, prods) {
   const b = JPARTS(DATA.built_at);
   $("sched-foot").innerHTML = `${NOW.getFullYear()}年${b.month}月${b.day}日 ${b.hour}:${b.minute} 時点 ・ 各店・各社の公式発表（変更の可能性あり）<br>青＝抽選・先着の受付 ／ 金＝販売中・発売予定 ／ 赤＝宮崎県内の店で受取<br>一次情報で裏が取れていないものは「未確認」タブに分けています。`;
 }
+const _nk = (x) => (x || "").normalize("NFKC").toLowerCase().replace(/[\s\-_・/()（）「」『』【】:：,，.。!！?？]/g, "");
+function imgFor(card, name) {   // 商品名で画像を引く（名前の一方がもう一方を含めば同じ商品とみなす）
+  const n = _nk(name);
+  if (!n) return null;
+  const hit = (DATA.product_images || []).find((x) => x.card_type === card && (() => { const m = _nk(x.name); return m && (n.includes(m) || m.includes(n)); })());
+  return hit ? hit.image : null;
+}
+const picOrEmb = (card, name) => { const im = imgFor(card, name); return im ? `<span class="emb pic"><img src="${im}" alt="" loading="lazy"></span>` : embHTML(card); };
 function productsFor(card) {
   const hidp = hiddenItems();
   return (DATA.products || []).filter((p) => (!card || p.card_type === card) && !hidp.has(prodKey(p)));
@@ -739,7 +747,7 @@ function renderHome() {
     return it.status === "in_stock" || (it.end_at && new Date(it.end_at) - NOW < 14 * 24 * H);
   }).sort((a, b) => (new Date(a.end_at || 8e15)) - (new Date(b.end_at || 8e15))).slice(0, 8);
   const rel = productsFor("").filter((p) => { const d = releaseDate(p); return d && d - NOW < 45 * 24 * H; }).sort((a, b) => releaseDate(a) - releaseDate(b)).slice(0, 8);
-  const hero = productsFor("").filter((p) => p.image).sort((a, b) => (releaseDate(a) || 8e15) - (releaseDate(b) || 8e15)).slice(0, 10);
+  const hero = productsFor("").map((p) => ({...p, image: imgFor(p.card_type, p.product_name)})).filter((p) => p.image).sort((a, b) => (releaseDate(a) || 8e15) - (releaseDate(b) || 8e15)).slice(0, 10);
   const heroHTML = hero.length ? `<div class="hero" aria-label="これから発売の商品">${hero.map((p) => { const d = releaseDate(p);
     return `<button type="button" class="hc" data-tab="${esc(p.card_type)}"><span class="hi"><img src="${p.image}" alt="" loading="lazy"></span><span class="hd">${d ? `${d.getMonth() + 1}/${d.getDate()} 発売` : "発売日未定"}</span><span class="ht">${esc(p.product_name.replace(/^ONE PIECEカードゲーム\s*/, ""))}</span></button>`; }).join("")}</div>` : "";
   $("home").innerHTML = heroHTML + `<div class="tiles">${tiles}</div>
@@ -776,7 +784,7 @@ function productRowHTML(p) {
                : noneCell("d1", "発売日", esc((p.release_date || "未発表").replace(/（.*$/, "")));
   const off = safeUrl(p.official_url);
   const d2 = `<div class="dc d2 none"><span class="dl">予約・抽選</span>${off ? `<a href="${esc(off)}" target="_blank" rel="noopener">公式 ↗</a>` : '<span class="dd">—</span>'}</div>`;
-  return `<details class="rw sr k-rel"><summary>${p.image ? `<span class="emb pic"><img src="${p.image}" alt="" loading="lazy"></span>` : embHTML(p.card_type)}
+  return `<details class="rw sr k-rel"><summary>${picOrEmb(p.card_type, p.product_name)}
     <div class="mid"><div class="bd"><span class="bdg gold">発売予定</span></div><b class="ttl">${esc(p.product_name)}</b>
       <span class="sub">${esc(DATA.card_names[p.card_type] || p.card_type)}${p.list_price ? ` ・ 希望小売 ${unit[p.price_unit] || ""} ${p.list_price.toLocaleString()}円` : ""}</span>${p.note ? `<span class="sub">${esc(p.note.split(" / ")[0].slice(0, 70))}${p.note.split(" / ")[0].length > 70 ? "…" : ""}</span>` : ""}</div>
     ${d1}${d2}</summary>
