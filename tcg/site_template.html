@@ -197,12 +197,13 @@ details.rw.sr>summary{grid-template-columns:52px minmax(0,1fr) 90px 90px;gap:8px
 .hero{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 0 10px;margin-bottom:6px;scrollbar-width:none}
 .hero::-webkit-scrollbar{display:none}
 .hc{flex:none;width:148px;scroll-snap-align:start;font:inherit;color:var(--ink);text-align:left;cursor:pointer;border:1.5px solid #c79a1f;border-radius:12px;background:linear-gradient(180deg,#1d1808,#14110a);padding:6px;display:flex;flex-direction:column;gap:4px}
-.hc .hi{height:128px;border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.hc .hi img{width:100%;height:100%;object-fit:contain;display:block}
+.hc .hi{height:128px;border-radius:8px;display:block;overflow:hidden}
+.hc .hi img{width:100%;height:100%;object-fit:cover;display:block}
+.emb.pic.alpha img,.hc .hi.alpha img{object-fit:contain}
 .hc .hd{font:800 12px var(--f-mono);color:var(--gold)}
 .hc .ht{font-size:12px;line-height:1.35;font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.emb.pic{background:#fff;padding:2px}
-.emb.pic img{width:100%;height:100%;object-fit:contain;display:block}
+.emb.pic{background:none;padding:0;border:0;box-shadow:none}
+.emb.pic img{width:100%;height:100%;object-fit:cover;display:block}
 .mid{grid-area:mid;min-width:0;display:flex;flex-direction:column;gap:3px}
 .mid .bd{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
 .mid .ttl{font-size:15px;line-height:1.35;overflow-wrap:anywhere;font-weight:800}
@@ -725,9 +726,9 @@ function imgFor(card, name) {   // 商品名で画像を引く（名前の一方
   const n = _nk(name);
   if (!n) return null;
   const hit = (DATA.product_images || []).find((x) => x.card_type === card && (() => { const m = _nk(x.name); return m && (n.includes(m) || m.includes(n)); })());
-  return hit ? hit.image : null;
+  return hit || null;
 }
-const picOrEmb = (card, name) => { const im = imgFor(card, name); return im ? `<span class="emb pic"><img src="${im}" alt="" loading="lazy"></span>` : embHTML(card); };
+const picOrEmb = (card, name) => { const im = imgFor(card, name); return im ? `<span class="emb pic${im.alpha ? " alpha" : ""}"><img src="${im.image}" alt="" loading="lazy"></span>` : embHTML(card); };
 function productsFor(card) {
   const hidp = hiddenItems();
   return (DATA.products || []).filter((p) => (!card || p.card_type === card) && !hidp.has(prodKey(p)));
@@ -747,9 +748,9 @@ function renderHome() {
     return it.status === "in_stock" || (it.end_at && new Date(it.end_at) - NOW < 14 * 24 * H);
   }).sort((a, b) => (new Date(a.end_at || 8e15)) - (new Date(b.end_at || 8e15))).slice(0, 8);
   const rel = productsFor("").filter((p) => { const d = releaseDate(p); return d && d - NOW < 45 * 24 * H; }).sort((a, b) => releaseDate(a) - releaseDate(b)).slice(0, 8);
-  const hero = productsFor("").map((p) => ({...p, image: imgFor(p.card_type, p.product_name)})).filter((p) => p.image).sort((a, b) => (releaseDate(a) || 8e15) - (releaseDate(b) || 8e15)).slice(0, 10);
+  const hero = productsFor("").map((p) => ({...p, pic: imgFor(p.card_type, p.product_name)})).filter((p) => p.pic).sort((a, b) => (releaseDate(a) || 8e15) - (releaseDate(b) || 8e15)).slice(0, 10);
   const heroHTML = hero.length ? `<div class="hero" aria-label="これから発売の商品">${hero.map((p) => { const d = releaseDate(p);
-    return `<button type="button" class="hc" data-tab="${esc(p.card_type)}"><span class="hi"><img src="${p.image}" alt="" loading="lazy"></span><span class="hd">${d ? `${d.getMonth() + 1}/${d.getDate()} 発売` : "発売日未定"}</span><span class="ht">${esc(p.product_name.replace(/^ONE PIECEカードゲーム\s*/, ""))}</span></button>`; }).join("")}</div>` : "";
+    return `<button type="button" class="hc" data-tab="${esc(p.card_type)}"><span class="hi${p.pic.alpha ? " alpha" : ""}"><img src="${p.pic.image}" alt="" loading="lazy"></span><span class="hd">${d ? `${d.getMonth() + 1}/${d.getDate()} 発売` : "発売日未定"}</span><span class="ht">${esc(p.product_name.replace(/^ONE PIECEカードゲーム\s*/, ""))}</span></button>`; }).join("")}</div>` : "";
   $("home").innerHTML = heroHTML + `<div class="tiles">${tiles}</div>
     <div class="group" id="home-soon" style="margin-top:14px"></div><div class="group" id="home-rel" style="margin-top:14px"></div>`;
   renderGroup($("home-soon"), "近日の締切・販売中", soon, "2週間以内に締切の抽選や、いま買える在庫はありません。カードのタブで全体を見られます。");

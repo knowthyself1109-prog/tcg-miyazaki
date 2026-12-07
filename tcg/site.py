@@ -20,19 +20,43 @@ def _thumb(url: str | None) -> str | None:
     if not url:
         return None
     import base64, hashlib, io, urllib.request
-    f = IMG_DIR / (hashlib.sha1(url.encode()).hexdigest()[:16] + "_360.webp")
+    f = IMG_DIR / (hashlib.sha1(url.encode()).hexdigest()[:16] + "_360b.webp")
     if not f.exists():
         try:
             from PIL import Image
             req = urllib.request.Request(url, headers={"User-Agent": "tcg-miyazaki-collector (personal use)"})
             with urllib.request.urlopen(req, timeout=20) as r:
-                im = Image.open(io.BytesIO(r.read())).convert("RGB")
+                im = Image.open(io.BytesIO(r.read()))
+            if im.mode in ("RGBA", "LA", "P") and "transparency" in im.info or im.mode in ("RGBA", "LA"):
+                im = im.convert("RGBA")
+                bb = im.getchannel("A").getbbox()      # 透明な余白を切り落として、商品が枠いっぱいに出るようにする
+                if bb:
+                    im = im.crop(bb)
+            else:
+                im = im.convert("RGB")
+                w, h = im.size
+                if all(min(im.getpixel(c)) > 240 for c in ((0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1))):
+                    # 四隅が白い画像は、外側の白い背景だけを透明にする（商品の中の白は残す）
+                    from PIL import ImageDraw
+                    im = im.convert("RGBA")
+                    for c in ((0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1)):
+                        ImageDraw.floodfill(im, c, (255, 255, 255, 0), thresh=24)
+                    bb = im.getchannel("A").getbbox()
+                    if bb:
+                        im = im.crop(bb)
             im.thumbnail((360, 360))
             IMG_DIR.mkdir(parents=True, exist_ok=True)
             im.save(f, "WEBP", quality=70)
         except Exception:
             return None
     return "data:image/webp;base64," + base64.b64encode(f.read_bytes()).decode()
+
+
+def _has_alpha(data_uri: str) -> bool:
+    import base64, io
+    from PIL import Image
+    im = Image.open(io.BytesIO(base64.b64decode(data_uri.split(",", 1)[1])))
+    return im.mode in ("RGBA", "LA") and im.getchannel("A").getextrema()[0] < 255
 
 TEMPLATE = Path(__file__).with_name("site_template.html")
 
@@ -63,7 +87,7 @@ def collect_data() -> dict:
     for r in con.execute("SELECT card_type, product_name, image_url FROM products WHERE image_url IS NOT NULL").fetchall():
         img = _thumb(r["image_url"])
         if img:
-            product_images.append({"card_type": r["card_type"], "name": r["product_name"], "image": img})
+            product_images.append({"card_type": r["card_type"], "name": r["product_name"], "image": img, "alpha": _has_alpha(img)})
     for p in products:
         p.pop("image_url", None)
     runs = [dict(r) for r in con.execute("SELECT kind, card_type, started_at, stats FROM runs ORDER BY id DESC LIMIT 20").fetchall()]
