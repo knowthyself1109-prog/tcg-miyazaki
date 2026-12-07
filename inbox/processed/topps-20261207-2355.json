@@ -1,0 +1,48 @@
+{
+ "card_type": "topps",
+ "run_at": "2026-12-07T23:55:00+09:00",
+ "products": [],
+ "unverified": [],
+ "listings": [
+  {
+   "card_type": "topps",
+   "product_name": "2026 Topps T205 Baseball（Master Box）",
+   "product_code": null,
+   "sale_type": "lottery",
+   "shop": "Topps US（EQL）",
+   "status": "open",
+   "start_at": "2026-12-08T02:00:00+09:00",
+   "end_at": "2026-12-08T03:00:00+09:00",
+   "result_at": null,
+   "price": null,
+   "is_list_price": null,
+   "conditions": "EQLの抽選（無料・1人1回）。日本からの応募・発送の可否は未確認",
+   "pickup": "online",
+   "apply_url": "https://launches.topps.com/",
+   "source_url": "https://launches.topps.com/",
+   "found_via": "利用者提供の日程表画像（Chihiro's Breaks・12/3時点）",
+   "note": "受付時刻は日程表画像の予想（日本時間12/8 2:00〜3:00）で、EQLの公式ページでは未確認。Mini Boxは抽選ではなく通常販売",
+   "last_checked_at": "2026-12-07T23:55:00+09:00"
+  },
+  {
+   "card_type": "topps",
+   "product_name": "2026 Topps Museum Collection World Baseball Classic",
+   "product_code": null,
+   "sale_type": "lottery",
+   "shop": "Topps US（EQL）",
+   "status": "open",
+   "start_at": "2026-12-08T02:00:00+09:00",
+   "end_at": "2026-12-08T03:00:00+09:00",
+   "result_at": null,
+   "price": null,
+   "is_list_price": null,
+   "conditions": "EQLの抽選（無料・1人1回）。日本からの応募・発送の可否は未確認",
+   "pickup": "online",
+   "apply_url": "https://launches.topps.com/",
+   "source_url": "https://launches.topps.com/",
+   "found_via": "利用者提供の日程表画像（Chihiro's Breaks・12/3時点）",
+   "note": "受付時刻は日程表画像の予想（日本時間12/8 2:00〜3:00）で、EQLの公式ページでは未確認",
+   "last_checked_at": "2026-12-07T23:55:00+09:00"
+  }
+ ]
+}
