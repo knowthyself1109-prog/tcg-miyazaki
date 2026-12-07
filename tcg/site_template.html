@@ -738,7 +738,10 @@ function renderHome() {
   const tiles = ACTIVE.map((k) => {
     const live = vis.filter((it) => it.card_type === k && stateOf(it).key !== "done");
     const nxt = live.filter((it) => it.end_at && stateOf(it).key !== "wait" && stateOf(it).key !== "done").sort((a, b) => new Date(a.end_at) - new Date(b.end_at))[0];
-    return `<button type="button" class="tile" data-tab="${k}">${embHTML(k)}<div><b>${esc(SHORT[k] || k)}</b>
+    const pr = productsFor(k).slice().sort((a, b) => (releaseDate(a) || 8e15) - (releaseDate(b) || 8e15)).map((p) => imgFor(k, p.product_name)).find(Boolean)
+      || (DATA.product_images || []).filter((x) => x.card_type === k).map((x) => x)[0] || null;   // 直近の発売予定の画像（なければ、そのカードの画像のどれか）
+    const face = pr ? `<span class="emb pic${pr.alpha ? " alpha" : ""}"><img src="${pr.image}" alt="" loading="lazy"></span>` : embHTML(k);
+    return `<button type="button" class="tile" data-tab="${k}">${face}<div><b>${esc(SHORT[k] || k)}</b>
       <div class="nums"><span><b>${live.length}</b>受付中</span><span><b>${productsFor(k).length}</b>発売予定</span><span><b>${unvList().filter((u) => u.card_type === k).length}</b>未確認</span></div></div>
       ${nxt ? `<div class="nx">次の締切 ${esc(fmt(nxt.end_at))} ${esc(nxt.shop)}</div>` : ""}</button>`;
   }).join("");
