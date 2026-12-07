@@ -279,9 +279,9 @@ details.rw.sr .det{padding:0 12px 12px}
 
   <div id="view-stores" hidden style="display:flex;flex-direction:column;gap:16px">
     <section class="group" id="region-tabs"></section>
-    <section class="group" id="my-stores"></section>
     <section class="group"><div class="ghead"><h2 id="stores-title">宮崎県内の店</h2><span class="count" id="stores-n"></span></div><div id="stores-list"></div></section>
     <details class="group" id="topps-stores"></details>
+    <section class="group" id="my-stores"></section>
     <section class="group" id="online-shops"></section>
     <section class="group" id="topps-links"></section>
     <section class="group"><div class="ghead"><h2>チェーンの県内店舗</h2></div><div class="panel tablewrap"><table id="chains"></table></div></section>
@@ -927,13 +927,25 @@ function renderStores() {
   const by = {};
   const card = $("f-card").value;
   const visible = DATA.stores.filter((s) => !isHidden("m:" + s.id) && (!card || cardsOf("m:" + s.id, s.card_types).includes(card)));
+  const mineS = entries.filter((e) => e.kind === "store" && inRegions(e)).map((e) => ({id: e._id, _mine: true, name: e.shop, city: e.city, official_page: e.url, address: "", card_types: e.card_types || [], note: e.note || ""}))
+    .filter((s) => !card || s.card_types.includes(card))
+    .filter((m) => { const n = (x) => x.replace(/[\s　]|店$/g, ""); return !DATA.stores.some((o) => o.city === m.city && (n(o.name) === n(m.name) || n(o.name).includes(n(m.name)) || n(m.name).includes(n(o.name)))); });   // 公式リストに同じ店があれば二重に出さない
+  visible.push(...mineS);
   visible.forEach((s) => { (by[s.city] = by[s.city] || []).push(s); });
   const order = ["宮崎市", "都城市", "延岡市", "日向市", "日南市", "小林市", "西都市", "高鍋町", "国富町", "高千穂町"];
   const cities = Object.keys(by).sort((a, b) => (order.indexOf(a) + 99) % 99 - (order.indexOf(b) + 99) % 99);
   if (storeRegion && !by[storeRegion]) storeRegion = "";
   $("region-tabs").innerHTML = `<div class="ghead"><h2>地域</h2><span class="count">${visible.length}店・タップで開く</span></div><div class="chips" style="gap:6px;padding:8px 0">${cities.map((c) => `<button type="button" class="regbtn" data-region="${esc(c)}" aria-pressed="${c === storeRegion}">${esc(c)} <span class="mono">${by[c].length}</span></button>`).join("")}</div>`;
-  const isTp = (x) => cardsOf("m:" + x.id, x.card_types).includes("topps") ? 1 : 0;
-  const storeHTML = (s, showCity) => `
+  const isTp = (x) => (x._mine ? x.card_types : cardsOf("m:" + x.id, x.card_types)).includes("topps") ? 1 : 0;
+  const mineHTML = (s, showCity) => `
+      <div class="store">
+        <div class="row"><span class="nm">${safeUrl(s.official_page) ? `<a href="${esc(s.official_page)}" target="_blank" rel="noopener">${esc(s.name)}</a>` : esc(s.name)}</span>${showCity ? `<span class="tag">${esc(s.city)}</span>` : ""}${isTp(s) && !showCity ? '<span class="tag warn">トップス取扱</span>' : ""}<span class="pill mine">自分で追加</span>
+          <button type="button" class="link" data-del="${esc(s.id)}" style="margin-left:auto">削除</button></div>
+        <div class="chips">${(s.card_types || []).map((c) => `<span class="chip">${esc(DATA.card_names[c] || c)}</span>`).join("")}</div>
+        ${s.note ? `<div class="small muted">${esc(s.note)}</div>` : ""}
+        ${editorHTML("e:" + s.id, s.card_types || [], {noHide: true})}
+      </div>`;
+  const storeHTML = (s, showCity) => s._mine ? mineHTML(s, showCity) : `
       <div class="store">
         <div class="row"><span class="nm">${safeUrl(s.official_page) ? `<a href="${esc(s.official_page)}" target="_blank" rel="noopener">${esc(s.name)}</a>` : esc(s.name)}</span>${s.kind === "card_shop" ? '<span class="tag">カードショップ</span>' : ""}${showCity ? `<span class="tag">${esc(s.city)}</span>` : ""}${!showCity && isTp(s) ? '<span class="tag warn">トップス取扱</span>' : ""}</div>
         <div class="small muted">${esc(s.address)}</div>
@@ -943,7 +955,7 @@ function renderStores() {
         ${editorHTML("m:" + s.id, s.card_types)}
       </div>`;
   // トップス取扱店（地域タブの直下）
-  const tp = DATA.stores.filter((s) => !isHidden("m:" + s.id) && cardsOf("m:" + s.id, s.card_types).includes("topps"));
+  const tp = DATA.stores.filter((s) => !isHidden("m:" + s.id) && cardsOf("m:" + s.id, s.card_types).includes("topps")).concat(mineS.filter((x) => x.card_types.includes("topps")));
   const tpOrdered = tp.sort((a, b) => (order.indexOf(a.city) + 99) % 99 - (order.indexOf(b.city) + 99) % 99);
   const tpHere = tpOrdered.filter((x) => x.city === storeRegion).length;
   $("topps-stores").innerHTML = `<summary class="ghead" style="cursor:pointer"><h2>トップス取扱店（県内すべて）</h2><span class="count">${tpOrdered.length}店${storeRegion ? `・うち${esc(storeRegion)} ${tpHere}店` : ""}・タップで開閉</span></summary>` +
@@ -970,10 +982,11 @@ function renderLog() {
 function renderAll() { renderToday(); renderCtabs(); renderList(); renderHistory(); renderUnv(); renderStores(); renderMyEntries(); }
 
 // ---- 店リスト：自分で追加した店・通販の取扱店 ----
+const inRegions = (e) => e.where !== "online" && !!e.city;
 function renderMyStores() {
   const card = $("f-card").value;
-  const mine = entries.filter((e) => e.kind === "store");   // 自分で追加した店は、カードのタブに関係なく常に全部出す
-  $("my-stores").innerHTML = `<div class="ghead"><h2>自分で追加した店</h2><span class="count">${mine.length}件</span></div>` +
+  const mine = entries.filter((e) => e.kind === "store" && !inRegions(e));   // 県内で市町村のある店は、地域タブの中に出る。ここは通販など
+  $("my-stores").innerHTML = `<div class="ghead"><h2>自分で追加した通販・その他</h2><span class="count">${mine.length}件</span></div>` +
     (mine.length ? '<div class="panel">' + mine.map((e) => `
       <div class="store">
         <div class="row"><span class="nm">${safeUrl(e.url) ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.shop)}</a>` : esc(e.shop)}</span>
