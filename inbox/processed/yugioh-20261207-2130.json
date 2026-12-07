@@ -1,0 +1,34 @@
+{
+ "card_type": "yugioh",
+ "run_at": "2026-12-07T21:30:00+09:00",
+ "products": [
+  {
+   "card_type": "yugioh",
+   "product_name": "THE CHRONICLES DECK DX マギストス",
+   "release_date": "2026-12-05",
+   "official_url": "https://www.yugioh-card.com/japan/products/ch03/"
+  },
+  {
+   "card_type": "yugioh",
+   "product_name": "PREMIUM PACK 2027",
+   "release_date": "2026-12-19",
+   "official_url": "https://www.yugioh-card.com/japan/products/27pp/",
+   "list_price": 2530
+  },
+  {
+   "card_type": "yugioh",
+   "product_name": "Yu-Gi-Oh! THE DARK SIDE OF DIMENSIONS 10th ANNIVERSARY MOVIE BOX",
+   "release_date": "2026-12-19",
+   "official_url": "https://www.yugioh-card.com/japan/products/mvb1/",
+   "list_price": 4950
+  },
+  {
+   "card_type": "yugioh",
+   "product_name": "PRIDE AND SOUL",
+   "release_date": "2027-01-23",
+   "official_url": "https://www.yugioh-card.com/japan/products/paso/"
+  }
+ ],
+ "listings": [],
+ "unverified": []
+}
