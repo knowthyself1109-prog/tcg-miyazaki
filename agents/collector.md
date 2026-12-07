@@ -21,13 +21,13 @@ ACTIVE_CARDS = pokemon onepiece yugioh naruto topps
 
 ### 発売予定（products）の集め方（毎回必ず行う。画面の「これから発売」「近日発売」に出る）
 - まず `node scripts/fetch_products.js` を実行する。ポケモンカード公式（Playwrightで表示して読む）とONE PIECE公式から、直近2週間前以降の発売日・希望小売価格を JSON で出す。結果を見て、DBにないもの・日付が変わったものを `products` に入れる（商品名は公式の表記。`product_code` があれば付ける）
-- 遊戯王：公式の商品一覧は読み込み元 `img.yugioh-card.com` が開けないため、代わりに `python3 scripts/fetch_yugioh.py` を毎回実行する（公式トップの発売バナー→各商品ページから名前・発売日・価格を取る。価格が取れない商品は価格なしで出る）。出力の items を card_type=yugioh の inbox の `products` にそのまま入れる。0件のときは取得失敗として報告に書く
+- 遊戯王：`node scripts/fetch_yugioh.js` を毎回実行する（公式の商品情報一覧を表示して、名前・発売日・価格・画像を読む。周辺商品のデュエリストアイテムは除く）。出力の items を card_type=yugioh の inbox の `products` にそのまま入れる。0件のときは取得失敗として報告に書く。商品の「商品詳細」ページに新情報（収録内容・予約開始・抽選）があれば note に足す
 - Topps：公式（jp.topps.com / www.topps.com）は自動アクセス不可。**利用者が日程表の画像などを渡してきたら、その内容を `products` に入れる**（日本の発売日が出ているものは `release_date` に日付、日本未発表のものは `release_date` に「日本未発表（米国プレオーダー…予想）」のように書く。`note` に「利用者提供の日程表画像」と出典を残す）。画像にない日時は推測しない
 - ナルト：公式のニュースで日付・予約開始が出たら更新
 - 入荷Now などの第3層に載っている新商品の発売日は、公式で裏が取れたものだけ `products` に入れる。取れなければ `unverified` に「発売予定：…」として入れる
 - 発売日が過ぎたものは自動で画面から消える。`products` を消す必要はない
 
-- 商品画像：`fetch_products.js` の items に入っている `image_url`（公式サイトの商品サムネイル）は、そのまま products に入れる。ビルド時に小さなサムネイルにして `assets/product_images/` に保存し、ページに埋め込む（個人利用。遊戯王の画像は fetch_yugioh.py が og:image から取る（img.yugioh-card.com は許可済み）。Toppsは商品ページ（BROG など）の og:image を使い、その商品も products に入れる（static.wixstatic.com は許可済み）。Topps公式（topps.com）は403で開けないため、同じ商品を売っている店の画像を使う（カードファナティックの画像は makeshop-multi-images.akamaized.net。許可済み）。同じ商品（年・シリーズ名が一致）のものだけ使い、別商品（例：MLBとNPBのスタジアムクラブ）の画像は使わない。現在画像があるのは NPB Finest・Chrome Update・BROG Update Japan Edition。抽選・販売の行の画像は、同じ商品名の products の画像を名前で引いて出す。NARUTOは公式トップの https://www.naruto-cardgame.com/images/top/mv.webp を使っている。ロゴ・仮画像 noimage は使わない）。他の商品も、公式ページで商品画像のURLが確認できれば `image_url` に入れてよい
+- 商品画像：`fetch_products.js` の items に入っている `image_url`（公式サイトの商品サムネイル）は、そのまま products に入れる。ビルド時に小さなサムネイルにして `assets/product_images/` に保存し、ページに埋め込む（個人利用。遊戯王の画像は fetch_yugioh.js が公式一覧のパッケージ画像から取る（img.yugioh-card.com は許可済み）。Toppsは商品ページ（BROG など）の og:image を使い、その商品も products に入れる（static.wixstatic.com は許可済み）。Topps公式（topps.com）は403で開けないため、同じ商品を売っている店の画像を使う（カードファナティックの画像は makeshop-multi-images.akamaized.net。許可済み）。同じ商品（年・シリーズ名が一致）のものだけ使い、別商品（例：MLBとNPBのスタジアムクラブ）の画像は使わない。現在画像があるのは NPB Finest・Chrome Update・BROG Update Japan Edition。抽選・販売の行の画像は、同じ商品名の products の画像を名前で引いて出す。NARUTOは公式トップの https://www.naruto-cardgame.com/images/top/mv.webp を使っている。ロゴ・仮画像 noimage は使わない）。他の商品も、公式ページで商品画像のURLが確認できれば `image_url` に入れてよい
 
 - スリーブなどの周辺商品（カードスリーブ・デッキケース・プレイマット等）は products に入れない（利用者の希望）
 

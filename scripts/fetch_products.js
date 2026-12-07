@@ -1,7 +1,7 @@
 // 公式サイトから「発売予定・最近の発売」を集めて候補を JSON で標準出力に出す。
 // 使い方: node scripts/fetch_products.js   （収集担当が結果を見て inbox の products に入れる）
 // 対象: ポケモンカード公式（JS描画なので Playwright で表示してから読む）、ONE PIECEカードゲーム公式（HTMLに日付が出る）
-// 遊戯王公式は商品一覧の読み込み元 img.yugioh-card.com がこの環境で開けないため、ここでは取れない。遊戯王は scripts/fetch_yugioh.py（公式トップと商品ページ）で取る。
+// 遊戯王公式は商品一覧の読み込み元 img.yugioh-card.com がこの環境で開けないため、ここでは取れない。遊戯王は scripts/fetch_yugioh.js で取る。
 const UA = "tcg-miyazaki-collector (personal use)";
 const today = new Date(); const cutoff = new Date(today.getTime() - 14 * 864e5);
 const ymd = (y, m, d) => `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
