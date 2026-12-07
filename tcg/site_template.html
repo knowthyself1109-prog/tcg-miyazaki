@@ -166,7 +166,7 @@ nav.tabs .n{font-family:var(--f-mono);font-size:10px}
 
 /* ---- 日程表（カード種タブ・行カード） ---- */
 body{background:radial-gradient(1100px 520px at 50% -180px,#18253f 0,#0a0e16 62%) fixed,#0a0e16}
-.ctabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;position:sticky;top:0;z-index:5;padding:8px 0 6px;background:linear-gradient(var(--bg) 78%,transparent)}
+.ctabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;position:sticky;top:0;z-index:5;padding:8px 0 8px;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 8px 12px -8px rgba(0,0,0,.6)}
 .ctabs::-webkit-scrollbar{display:none}
 .ctabs button{flex:none;font:inherit;font-size:13.5px;font-weight:800;border:1px solid var(--line);background:var(--board);color:var(--sub);border-radius:999px;padding:7px 14px;cursor:pointer;display:flex;gap:6px;align-items:center}
 .ctabs button[aria-selected="true"]{background:var(--gold);border-color:var(--gold);color:#16181b}
