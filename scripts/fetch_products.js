@@ -11,9 +11,15 @@ async function onepiece() {
   const html = await (await fetch("https://www.onepiece-cardgame.com/products/", {headers: {"User-Agent": UA}})).text();
   const L = html.replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/g, " ").replace(/<[^>]+>/g, "\n").split("\n").map((s) => s.trim()).filter(Boolean);
   const out = [];
+  const img = {};   // 商品名 → 画像URL（一覧のサムネイル。「noimage」の仮画像は使わない）
+  for (const m of html.matchAll(/data-src="([^"?]+)[^"]*"[\s\S]{0,900}?linkListColTitle">([^<]+)</g)) if (!/noimage/.test(m[1])) img[m[2].trim()] = new URL(m[1], "https://www.onepiece-cardgame.com").href;
   L.forEach((l, i) => {
     const m = l === "発売日" && /^(\d{4})\.(\d{2})\.(\d{2})/.exec(L[i + 1] || "");
-    if (m) { const d = ymd(m[1], +m[2], +m[3]); if (keep(d)) out.push({card_type: "onepiece", product_name: L[i - 1], release_date: d, official_url: "https://www.onepiece-cardgame.com/products/"}); }
+    if (!m) return;
+    const d = ymd(m[1], +m[2], +m[3]); if (!keep(d)) return;
+    // 既存の登録名と同じ表記にそろえる（別商品として二重登録しない）
+    const nm = L[i - 1].startsWith("ONE PIECE") ? L[i - 1] : "ONE PIECEカードゲーム " + L[i - 1];
+    out.push({card_type: "onepiece", product_name: nm, product_code: (/【([A-Z]+-\d+)】/.exec(nm) || [])[1] || null, release_date: d, official_url: "https://www.onepiece-cardgame.com/products/", image_url: img[L[i - 1]] || null});
   });
   return out;
 }
@@ -27,13 +33,14 @@ async function pokemon() {
     try {
       await pg.goto(`https://www.pokemon-card.com/products/index.html?productType=${type}`, {waitUntil: "networkidle", timeout: 40000});
       await pg.waitForTimeout(1200);
+      const imgs = await pg.evaluate(() => Object.fromEntries([...document.querySelectorAll(".product-card")].map((c) => [(c.querySelector(".product-title") || {}).innerText && c.querySelector(".product-title").innerText.trim(), (c.querySelector("img") || {}).src])));
       const L = (await pg.evaluate(() => document.body.innerText)).split("\n").map((s) => s.trim()).filter(Boolean);
       L.forEach((l, i) => {
         const m = l === "販売日" && /^(\d{4})年\s*(\d{1,2})月\s*(\d{1,2})日/.exec(L[i + 1] || "");
         if (!m) return;
         const d = ymd(m[1], +m[2], +m[3]); if (!keep(d)) return;
         const price = /^(\d[\d,]*)円/.exec(L[i + 3] || "");
-        out.push({card_type: "pokemon", product_name: L[i - 2], release_date: d, list_price: price ? +price[1].replace(/,/g, "") : null, official_url: "https://www.pokemon-card.com/products/"});
+        out.push({card_type: "pokemon", product_name: L[i - 2], release_date: d, list_price: price ? +price[1].replace(/,/g, "") : null, official_url: "https://www.pokemon-card.com/products/", image_url: imgs[L[i - 2]] || null});
       });
     } catch (e) { out.push({card_type: "pokemon", error: `${type}: ${e.message.slice(0, 80)}`}); }
     await pg.close();

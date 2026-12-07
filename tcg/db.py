@@ -67,6 +67,9 @@ def connect(path: Path = DB_PATH) -> sqlite3.Connection:
     cols = {r[1] for r in con.execute("PRAGMA table_info(unverified)")}
     if "apply_url" not in cols:  # 既存DBへの列追加
         con.execute("ALTER TABLE unverified ADD COLUMN apply_url TEXT")
+    pcols = {r[1] for r in con.execute("PRAGMA table_info(products)")}
+    if "image_url" not in pcols:
+        con.execute("ALTER TABLE products ADD COLUMN image_url TEXT")
     return con
 
 

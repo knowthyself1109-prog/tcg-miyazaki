@@ -11,6 +11,29 @@ from pathlib import Path
 
 from . import db
 
+IMG_DIR = Path(__file__).resolve().parent.parent / "assets" / "product_images"
+
+
+def _thumb(url: str | None) -> str | None:
+    """公式サイトの商品画像を、自分用に小さなサムネイルにして手元に置き、data URI で返す。
+    取れなければ None（画面側は紋章の表示に戻る）。個人利用の範囲で、再配布はしない。"""
+    if not url:
+        return None
+    import base64, hashlib, io, urllib.request
+    f = IMG_DIR / (hashlib.sha1(url.encode()).hexdigest()[:16] + ".webp")
+    if not f.exists():
+        try:
+            from PIL import Image
+            req = urllib.request.Request(url, headers={"User-Agent": "tcg-miyazaki-collector (personal use)"})
+            with urllib.request.urlopen(req, timeout=20) as r:
+                im = Image.open(io.BytesIO(r.read())).convert("RGB")
+            im.thumbnail((200, 200))
+            IMG_DIR.mkdir(parents=True, exist_ok=True)
+            im.save(f, "WEBP", quality=70)
+        except Exception:
+            return None
+    return "data:image/webp;base64," + base64.b64encode(f.read_bytes()).decode()
+
 TEMPLATE = Path(__file__).with_name("site_template.html")
 
 
@@ -32,9 +55,11 @@ def collect_data() -> dict:
         "SELECT id, card_type, summary, shop, hint_url, apply_url, reason, reported_at FROM unverified WHERE resolved=0 ORDER BY id DESC").fetchall()]
     today = db.now().date().isoformat()
     products = [dict(r) for r in con.execute(
-        "SELECT card_type, product_name, product_code, list_price, price_unit, release_date, official_url, note FROM products "
+        "SELECT card_type, product_name, product_code, list_price, price_unit, release_date, official_url, note, image_url FROM products "
         "WHERE release_date IS NULL OR release_date >= ? OR release_date NOT GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]*' "
         "ORDER BY release_date", (today,)).fetchall()]
+    for p in products:
+        p["image"] = _thumb(p.pop("image_url", None))
     runs = [dict(r) for r in con.execute("SELECT kind, card_type, started_at, stats FROM runs ORDER BY id DESC LIMIT 20").fetchall()]
     return {
         "built_at": db.iso(db.now()),

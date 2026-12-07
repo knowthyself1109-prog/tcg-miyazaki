@@ -30,14 +30,14 @@ def cmd_ingest(args) -> int:
     for p in doc.get("products", []):
         pid = p.get("id") or f"{p['card_type']}:{db.norm_key(p.get('product_code') or p['product_name'])}"
         con.execute(
-            """INSERT INTO products (id, card_type, product_name, product_code, list_price, price_unit, release_date, official_url, note, updated_at)
-               VALUES (?,?,?,?,?,?,?,?,?,?)
+            """INSERT INTO products (id, card_type, product_name, product_code, list_price, price_unit, release_date, official_url, note, image_url, updated_at)
+               VALUES (?,?,?,?,?,?,?,?,?,?,?)
                ON CONFLICT(id) DO UPDATE SET product_name=excluded.product_name, product_code=excluded.product_code,
                  list_price=COALESCE(excluded.list_price, products.list_price), price_unit=COALESCE(excluded.price_unit, products.price_unit),
                  release_date=COALESCE(excluded.release_date, products.release_date), official_url=COALESCE(excluded.official_url, products.official_url),
-                 note=COALESCE(excluded.note, products.note), updated_at=excluded.updated_at""",
+                 note=COALESCE(excluded.note, products.note), image_url=COALESCE(excluded.image_url, products.image_url), updated_at=excluded.updated_at""",
             (pid, p["card_type"], p["product_name"], p.get("product_code"), p.get("list_price"), p.get("price_unit"),
-             p.get("release_date"), p.get("official_url"), p.get("note"), db.iso(at)))
+             p.get("release_date"), p.get("official_url"), p.get("note"), p.get("image_url"), db.iso(at)))
         stats["products"] += 1
     for item in doc.get("listings", []):
         item.setdefault("card_type", card)
