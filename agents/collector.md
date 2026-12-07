@@ -27,9 +27,11 @@ ACTIVE_CARDS = pokemon onepiece yugioh naruto topps
 - 入荷Now などの第3層に載っている新商品の発売日は、公式で裏が取れたものだけ `products` に入れる。取れなければ `unverified` に「発売予定：…」として入れる
 - 発売日が過ぎたものは自動で画面から消える。`products` を消す必要はない
 
-- 商品画像：`fetch_products.js` の items に入っている `image_url`（公式サイトの商品サムネイル）は、そのまま products に入れる。ビルド時に小さなサムネイルにして `assets/product_images/` に保存し、ページに埋め込む（個人利用。遊戯王の画像は fetch_yugioh.js が公式一覧のパッケージ画像から取る（img.yugioh-card.com は許可済み）。Toppsは商品ページ（BROG など）の og:image を使い、その商品も products に入れる（static.wixstatic.com は許可済み）。Topps公式（topps.com）は403で開けないため、同じ商品を売っている店の画像を使う（カードファナティックの画像は makeshop-multi-images.akamaized.net。許可済み）。同じ商品（年・シリーズ名が一致）のものだけ使い、別商品（例：MLBとNPBのスタジアムクラブ）の画像は使わない。現在画像があるのは NPB Finest・Chrome Update・BROG Update Japan Edition。抽選・販売の行の画像は、同じ商品名の products の画像を名前で引いて出す。NARUTOは公式トップの https://www.naruto-cardgame.com/images/top/mv.webp を使っている。ロゴ・仮画像 noimage は使わない）。他の商品も、公式ページで商品画像のURLが確認できれば `image_url` に入れてよい
+- 商品画像：`fetch_products.js` の items に入っている `image_url`（公式サイトの商品サムネイル）は、そのまま products に入れる。ビルド時に小さなサムネイルにして `assets/product_images/` に保存し、ページに埋め込む（個人利用。遊戯王の画像は fetch_yugioh.js が公式一覧のパッケージ画像から取る（img.yugioh-card.com は許可済み）。Toppsは商品ページ（BROG など）の og:image を使い、その商品も products に入れる（static.wixstatic.com は許可済み）。Topps公式（topps.com）は403で開けないため、同じ商品を売っている店の画像を使う（カードファナティックの画像は makeshop-multi-images.akamaized.net。許可済み）。同じ商品（年・シリーズ名が一致）のものだけ使い、別商品（例：MLBとNPBのスタジアムクラブ）の画像は使わない。現在画像があるのは NPB Finest・Chrome Update（Midwest Cards の Hobby Box）・Black and White（Topps US の EQL 抽選ページの og:image。cdn.eql.media）・BROG Update Japan Edition。Midwest Cards（www.midwestcards.com。画像は s3.us-east-1.amazonaws.com）に2026年版が載ったら同じ商品の画像を使う抽選・販売の行の画像は、同じ商品名の products の画像を名前で引いて出す。NARUTOは公式トップの https://www.naruto-cardgame.com/images/top/mv.webp を使っている。ロゴ・仮画像 noimage は使わない）。他の商品も、公式ページで商品画像のURLが確認できれば `image_url` に入れてよい
 
 - スリーブなどの周辺商品（カードスリーブ・デッキケース・プレイマット等）は products に入れない（利用者の希望）
+
+- Topps US の抽選（EQL。https://launches.topps.com/）：一覧ページ・各抽選ページは開けるが、受付期間・結果などのデータは bot 対策（Kasada）付きの API からしか取れず、これを回避しない。そのため抽選の期間は自動取得できない。各抽選ページ（`/en-US/launch/<スラッグ>`）の本文にある商品名・価格・1人あたりの上限・og:image は読めるので、新しい抽選ページが見つかったら unverified に「期間は未確認」で入れる。一覧ページが「No live launches」でも、データを取れていないだけのことがある（受付中がないとは言い切れない）
 
 ### 手順
 1. 公式サイトで、今後発売・再販される商品の一覧を更新する（上の「発売予定の集め方」）
