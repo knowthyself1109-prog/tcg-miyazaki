@@ -20,14 +20,14 @@ def _thumb(url: str | None) -> str | None:
     if not url:
         return None
     import base64, hashlib, io, urllib.request
-    f = IMG_DIR / (hashlib.sha1(url.encode()).hexdigest()[:16] + ".webp")
+    f = IMG_DIR / (hashlib.sha1(url.encode()).hexdigest()[:16] + "_360.webp")
     if not f.exists():
         try:
             from PIL import Image
             req = urllib.request.Request(url, headers={"User-Agent": "tcg-miyazaki-collector (personal use)"})
             with urllib.request.urlopen(req, timeout=20) as r:
                 im = Image.open(io.BytesIO(r.read())).convert("RGB")
-            im.thumbnail((200, 200))
+            im.thumbnail((360, 360))
             IMG_DIR.mkdir(parents=True, exist_ok=True)
             im.save(f, "WEBP", quality=70)
         except Exception:

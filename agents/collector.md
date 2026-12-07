@@ -27,7 +27,7 @@ ACTIVE_CARDS = pokemon onepiece yugioh naruto topps
 - 入荷Now などの第3層に載っている新商品の発売日は、公式で裏が取れたものだけ `products` に入れる。取れなければ `unverified` に「発売予定：…」として入れる
 - 発売日が過ぎたものは自動で画面から消える。`products` を消す必要はない
 
-- 商品画像：`fetch_products.js` の items に入っている `image_url`（公式サイトの商品サムネイル）は、そのまま products に入れる。ビルド時に小さなサムネイルにして `assets/product_images/` に保存し、ページに埋め込む（個人利用。遊戯王は画像の配信元が開けないので画像なし。ロゴ・仮画像 noimage は使わない）。他の商品も、公式ページで商品画像のURLが確認できれば `image_url` に入れてよい
+- 商品画像：`fetch_products.js` の items に入っている `image_url`（公式サイトの商品サムネイル）は、そのまま products に入れる。ビルド時に小さなサムネイルにして `assets/product_images/` に保存し、ページに埋め込む（個人利用。遊戯王は画像の配信元 img.yugioh-card.com、Toppsは BROG の画像 static.wixstatic.com が開けないので画像なし。NARUTOは公式トップの https://www.naruto-cardgame.com/images/top/mv.webp を使っている。ロゴ・仮画像 noimage は使わない）。他の商品も、公式ページで商品画像のURLが確認できれば `image_url` に入れてよい
 
 - スリーブなどの周辺商品（カードスリーブ・デッキケース・プレイマット等）は products に入れない（利用者の希望）
 
