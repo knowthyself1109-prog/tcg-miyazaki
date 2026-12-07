@@ -270,8 +270,8 @@ details.rw.sr .det{padding:0 12px 12px}
 
   <div id="view-stores" hidden style="display:flex;flex-direction:column;gap:16px">
     <section class="group" id="region-tabs"></section>
-    <section class="group" id="topps-stores"></section>
     <section class="group"><div class="ghead"><h2 id="stores-title">宮崎県内の店</h2><span class="count" id="stores-n"></span></div><div id="stores-list"></div></section>
+    <details class="group" id="topps-stores"></details>
     <section class="group" id="my-stores"></section>
     <section class="group" id="online-shops"></section>
     <section class="group" id="topps-links"></section>
@@ -920,9 +920,10 @@ function renderStores() {
   const cities = Object.keys(by).sort((a, b) => (order.indexOf(a) + 99) % 99 - (order.indexOf(b) + 99) % 99);
   if (storeRegion && !by[storeRegion]) storeRegion = "";
   $("region-tabs").innerHTML = `<div class="ghead"><h2>地域</h2><span class="count">${visible.length}店・タップで開く</span></div><div class="chips" style="gap:6px;padding:8px 0">${cities.map((c) => `<button type="button" class="regbtn" data-region="${esc(c)}" aria-pressed="${c === storeRegion}">${esc(c)} <span class="mono">${by[c].length}</span></button>`).join("")}</div>`;
+  const isTp = (x) => cardsOf("m:" + x.id, x.card_types).includes("topps") ? 1 : 0;
   const storeHTML = (s, showCity) => `
       <div class="store">
-        <div class="row"><span class="nm">${safeUrl(s.official_page) ? `<a href="${esc(s.official_page)}" target="_blank" rel="noopener">${esc(s.name)}</a>` : esc(s.name)}</span>${s.kind === "card_shop" ? '<span class="tag">カードショップ</span>' : ""}${showCity ? `<span class="tag">${esc(s.city)}</span>` : ""}</div>
+        <div class="row"><span class="nm">${safeUrl(s.official_page) ? `<a href="${esc(s.official_page)}" target="_blank" rel="noopener">${esc(s.name)}</a>` : esc(s.name)}</span>${s.kind === "card_shop" ? '<span class="tag">カードショップ</span>' : ""}${showCity ? `<span class="tag">${esc(s.city)}</span>` : ""}${!showCity && isTp(s) ? '<span class="tag warn">トップス取扱</span>' : ""}</div>
         <div class="small muted">${esc(s.address)}</div>
         <div class="chips">${chipsHTML("m:" + s.id, s.card_types) || '<span class="small muted">トレカ取扱は公式リストで未確認</span>'}</div>
         ${s.note ? `<div class="small muted">${esc(s.note)}</div>` : ""}
@@ -932,12 +933,14 @@ function renderStores() {
   // トップス取扱店（地域タブの直下）
   const tp = DATA.stores.filter((s) => !isHidden("m:" + s.id) && cardsOf("m:" + s.id, s.card_types).includes("topps"));
   const tpOrdered = tp.sort((a, b) => (order.indexOf(a.city) + 99) % 99 - (order.indexOf(b.city) + 99) % 99);
-  $("topps-stores").innerHTML = `<div class="ghead"><h2>トップス取扱店</h2><span class="count">${tpOrdered.length}店</span></div>` +
-    (tpOrdered.length ? '<div class="panel">' + tpOrdered.map((s) => storeHTML(s, true)).join("") + "</div>" : '<div class="empty">公式リストで取扱を確認できた県内の店はまだありません。通販の取扱店は下にあります。</div>');
+  const tpHere = tpOrdered.filter((x) => x.city === storeRegion).length;
+  $("topps-stores").open = !storeRegion;   // 地域を選んだら、その地域の店を上に出して、こちらは閉じる
+  $("topps-stores").innerHTML = `<summary class="ghead" style="cursor:pointer"><h2>トップス取扱店（県内すべて）</h2><span class="count">${tpOrdered.length}店${storeRegion ? `・うち${esc(storeRegion)} ${tpHere}店` : ""}・タップで開閉</span></summary>` +
+    (tpOrdered.length ? '<div class="panel">' + tpOrdered.map((x) => storeHTML(x, true)).join("") + "</div>" : '<div class="empty">公式リストで取扱を確認できた県内の店はまだありません。通販の取扱店は下にあります。</div>');
   $("stores-title").closest(".group").hidden = !storeRegion;
   $("stores-title").textContent = (storeRegion || "宮崎県内") + "の店";
   $("stores-n").textContent = `${(by[storeRegion] || []).length}店`;
-  $("stores-list").innerHTML = storeRegion ? `<div class="panel">${by[storeRegion].sort((a, b) => (a.kind === "card_shop" ? 0 : 1) - (b.kind === "card_shop" ? 0 : 1)).map((s) => storeHTML(s, false)).join("")}</div>` : '<div class="empty">該当する店がありません。</div>';
+  $("stores-list").innerHTML = storeRegion ? `<div class="panel">${by[storeRegion].sort((a, b) => (isTp(b) - isTp(a)) || ((a.kind === "card_shop" ? 0 : 1) - (b.kind === "card_shop" ? 0 : 1))).map((s) => storeHTML(s, false)).join("")}</div>` : '<div class="empty">該当する店がありません。</div>';
   renderHidden();
   $("chains").innerHTML = "<tr><th>チェーン</th><th>県内</th><th>メモ</th></tr>" +
     DATA.chains.map((c) => `<tr><td>${esc(c.chain)}</td><td>${esc(c.miyazaki)}</td><td class="muted">${esc(c.note)}</td></tr>`).join("");
