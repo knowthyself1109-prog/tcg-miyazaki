@@ -29,6 +29,8 @@ ACTIVE_CARDS = pokemon onepiece yugioh naruto topps
 
 - 商品画像：`fetch_products.js` の items に入っている `image_url`（公式サイトの商品サムネイル）は、そのまま products に入れる。ビルド時に小さなサムネイルにして `assets/product_images/` に保存し、ページに埋め込む（個人利用。遊戯王は画像の配信元が開けないので画像なし。ロゴ・仮画像 noimage は使わない）。他の商品も、公式ページで商品画像のURLが確認できれば `image_url` に入れてよい
 
+- スリーブなどの周辺商品（カードスリーブ・デッキケース・プレイマット等）は products に入れない（利用者の希望）
+
 ### 手順
 1. 公式サイトで、今後発売・再販される商品の一覧を更新する（上の「発売予定の集め方」）
    - ポケカ: https://www.pokemon-card.com/info/ （ニュース）、弾ごとのページ https://www.pokemon-card.com/ex/m7/ など

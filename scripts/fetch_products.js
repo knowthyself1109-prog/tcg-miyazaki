@@ -17,6 +17,7 @@ async function onepiece() {
     const m = l === "発売日" && /^(\d{4})\.(\d{2})\.(\d{2})/.exec(L[i + 1] || "");
     if (!m) return;
     const d = ymd(m[1], +m[2], +m[3]); if (!keep(d)) return;
+    if (/スリーブ/.test(L[i - 1])) return;   // 周辺商品（スリーブ）は対象外
     // 既存の登録名と同じ表記にそろえる（別商品として二重登録しない）
     const nm = L[i - 1].startsWith("ONE PIECE") ? L[i - 1] : "ONE PIECEカードゲーム " + L[i - 1];
     out.push({card_type: "onepiece", product_name: nm, product_code: (/【([A-Z]+-\d+)】/.exec(nm) || [])[1] || null, release_date: d, official_url: "https://www.onepiece-cardgame.com/products/", image_url: img[L[i - 1]] || null});

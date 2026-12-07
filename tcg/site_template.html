@@ -936,7 +936,6 @@ function renderStores() {
   const tp = DATA.stores.filter((s) => !isHidden("m:" + s.id) && cardsOf("m:" + s.id, s.card_types).includes("topps"));
   const tpOrdered = tp.sort((a, b) => (order.indexOf(a.city) + 99) % 99 - (order.indexOf(b.city) + 99) % 99);
   const tpHere = tpOrdered.filter((x) => x.city === storeRegion).length;
-  $("topps-stores").open = !storeRegion;   // 地域を選んだら、その地域の店を上に出して、こちらは閉じる
   $("topps-stores").innerHTML = `<summary class="ghead" style="cursor:pointer"><h2>トップス取扱店（県内すべて）</h2><span class="count">${tpOrdered.length}店${storeRegion ? `・うち${esc(storeRegion)} ${tpHere}店` : ""}・タップで開閉</span></summary>` +
     (tpOrdered.length ? '<div class="panel">' + tpOrdered.map((x) => storeHTML(x, true)).join("") + "</div>" : '<div class="empty">公式リストで取扱を確認できた県内の店はまだありません。通販の取扱店は下にあります。</div>');
   $("stores-title").closest(".group").hidden = !storeRegion;
