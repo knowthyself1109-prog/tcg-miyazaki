@@ -1,0 +1,24 @@
+{
+ "card_type": "pokemon",
+ "run_at": "2026-12-09T19:55:00+09:00",
+ "products": [
+  {
+   "card_type": "pokemon",
+   "product_name": "拡張パック「ハドウシーカー」",
+   "release_date": "2026-11-27",
+   "list_price": 200,
+   "official_url": "https://www.pokemon-card.com/products/",
+   "image_url": "https://www.pokemon-card.com/products/2026/images/hadouseeker.jpg"
+  },
+  {
+   "card_type": "pokemon",
+   "product_name": "カードイラストフィギュアコレクション 30th CELEBRATION",
+   "release_date": "2026-11-27",
+   "list_price": 1800,
+   "official_url": "https://www.pokemon-card.com/products/",
+   "image_url": "https://www.pokemon-card.com/products/2026/images/cardillust_figure_30th.jpg"
+  }
+ ],
+ "listings": [],
+ "unverified": []
+}
