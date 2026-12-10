@@ -1,0 +1,41 @@
+{
+ "card_type": "pokemon",
+ "run_at": "2026-12-10T19:55:00+09:00",
+ "products": [
+  {
+   "card_type": "pokemon",
+   "product_name": "拡張パック「ハドウシーカー」",
+   "release_date": "2026-11-27",
+   "list_price": 200,
+   "official_url": "https://www.pokemon-card.com/products/",
+   "image_url": "https://www.pokemon-card.com/products/2026/images/hadouseeker.jpg"
+  },
+  {
+   "card_type": "pokemon",
+   "product_name": "カードイラストフィギュアコレクション 30th CELEBRATION",
+   "release_date": "2026-11-27",
+   "list_price": 1800,
+   "official_url": "https://www.pokemon-card.com/products/",
+   "image_url": "https://www.pokemon-card.com/products/2026/images/cardillust_figure_30th.jpg"
+  }
+ ],
+ "listings": [],
+ "unverified": [
+  {
+   "card_type": "pokemon",
+   "summary": "ドラゴンスター通販 ポケモンカード ニンジャスピナーのWEB抽選（12月9日(水)22:00〜12月11日(金)23:59 、当選発表12月13日(日)予定）",
+   "shop": "ドラゴンスター通販",
+   "found_via": "入荷Now（各種の抽選・予約情報まとめ）",
+   "hint_url": "https://nyuka-now.com/archives/2459",
+   "reason": "一次情報で未確認（入荷Nowの掲載のみ）。ドラゴンスター通販の応募ページは会員ログインが必要で、開かない"
+  },
+  {
+   "card_type": "pokemon",
+   "summary": "ドラゴンスター通販 ポケモンカード 30th CELEBRATION BOX | ポケモンカード ハドウシーカー | ポケモンカード ストームエメラルダ | ポケモンカード ニンジャスピナー | ポケモンカード ムニキスゼロのWEB抽選（12月8日(火)13:00〜12月13日(日)23:00 、当選発表12月14日(月)午前中（当選者のみメール通知））",
+   "shop": "ドラゴンスター通販",
+   "found_via": "入荷Now（各種の抽選・予約情報まとめ）",
+   "hint_url": "https://nyuka-now.com/archives/2459",
+   "reason": "一次情報で未確認（入荷Nowの掲載のみ）。ドラゴンスター通販の応募ページは会員ログインが必要で、開かない"
+  }
+ ]
+}
