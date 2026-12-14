@@ -231,6 +231,58 @@ details.rw.sr .det{padding:0 12px 12px}
 .tile .nx{grid-column:1/-1;font-size:11.5px;color:var(--gold);overflow-wrap:anywhere}
 .foot{font-size:11.5px;color:var(--sub);line-height:1.7;border-top:1px solid var(--line);padding-top:10px}
 .next{border-radius:12px;background:linear-gradient(180deg,#1d1808,#14110a);border-color:#c79a1f}
+
+/* ---- 確度ラベル・分類・応募済み・残り時間 ---- */
+.cf,.pk{display:inline-block;font-size:10.5px;font-weight:800;border-radius:999px;padding:0 9px;line-height:1.7;white-space:nowrap;border:1px solid}
+.c-off{background:var(--green-soft);color:var(--green);border-color:var(--green)}
+.c-shop{background:#12263d;color:var(--blue);border-color:var(--blue)}
+.c-agg{background:transparent;color:var(--amber);border-color:var(--amber)}
+.c-pred{background:var(--violet-soft);color:var(--violet);border:1px dashed var(--violet)}
+.p-mz{background:var(--redb);color:#fff;border-color:var(--redb)}
+.p-su{background:transparent;color:var(--redb);border-color:var(--redb)}
+.p-on{background:#1b2a44;color:#cfe3ff;border-color:#33507c}
+.p-out{background:#2a2f38;color:#9aa6b8;border-color:#3b4452}
+.mid .ttl{display:flex;flex-direction:column;gap:1px}
+.mid .ttl .prod{font-size:13px;font-weight:700;color:#cfd8e6;line-height:1.35}
+.acts2{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:2px}
+a.go{font-size:12.5px;font-weight:800;color:#06223a;background:var(--blue);border-radius:999px;padding:3px 12px;text-decoration:none}
+button.chk{font:inherit;font-size:12.5px;font-weight:700;display:inline-flex;align-items:center;gap:6px;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:2px 12px 2px 6px;cursor:pointer}
+button.chk .bx{width:18px;height:18px;border:2px solid var(--sub);border-radius:5px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;line-height:1;color:#16181b}
+button.chk[aria-pressed="true"]{border-color:var(--amber);color:var(--amber)}
+button.chk[aria-pressed="true"] .bx{background:var(--amber);border-color:var(--amber)}
+details.rw.sr.dim{opacity:.45}
+details.rw.sr.dim:hover,details.rw.sr.dim[open]{opacity:.85}
+details.rw.sr.k-out{border-color:#3b4452;background:linear-gradient(180deg,#14181f,#0f1319)}
+details.rw.sr.k-pred{border-style:dashed;border-color:var(--violet);background:linear-gradient(180deg,#1a1830,#12111f)}
+.dc .dy{font:600 10.5px var(--f-mono);color:var(--sub)}
+.dc.urgent{border-color:var(--redb);background:rgba(255,93,108,.09)}
+.dc.urgent .dd,.redt{color:var(--redb)!important}
+.cdn.redt{font-weight:900}
+dl.f8{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:0}
+dl.f8 dt{color:var(--sub);white-space:nowrap}
+dl.f8 dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.unk{color:var(--amber);font-weight:700}
+.sumbar{border:1.5px solid var(--redb);border-radius:12px;background:linear-gradient(180deg,#2a1219,#170b12);padding:10px 14px;display:flex;flex-direction:column;gap:6px}
+.sumbig{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.sumbig .sl{font-size:13px;font-weight:800;letter-spacing:.04em}
+.sumbig b{font:800 34px/1 var(--f-mono);color:var(--redb)}
+.sumbig .su{font-weight:800}
+.sumsub{font-size:12px;color:var(--sub);line-height:1.8}
+.sumsub b{font-family:var(--f-mono);color:var(--ink)}
+.icsbar{display:flex;flex-direction:column;gap:3px;margin-top:2px}
+button.link2{font:inherit;font-size:12.5px;font-weight:700;background:transparent;color:var(--blue);border:1px solid var(--blue);border-radius:8px;padding:5px 10px;cursor:pointer;text-align:left}
+.difbar{border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.03);padding:8px 12px}
+.difbar>summary{cursor:pointer;font-size:12.5px;list-style:none}
+.difbar>summary::-webkit-details-marker{display:none}
+.difbar ul{margin:8px 0 4px;padding-left:2px;list-style:none;display:flex;flex-direction:column;gap:3px;font-size:12.5px}
+.dk{font-weight:800}.dk.new{color:var(--green)}.dk.changed{color:var(--amber)}.dk.ended{color:var(--done)}
+.difbar.none{opacity:.7}
+.grp{display:flex;flex-direction:column;gap:2px;margin-top:14px}
+.grp.g-out{opacity:.8}
+.empty.big0{font-size:15px;font-weight:700;padding:18px 14px;text-align:center}
+.tile .nums .mzn b{color:var(--redb)}
+.tile .nums .none0{color:var(--done);font-weight:700}
+
 @media (max-width:560px){
   details.rw.sr>summary{grid-template-columns:52px minmax(0,1fr) minmax(0,1fr);grid-template-areas:"emb mid mid" "d1 d1 d2"}
   .dc{min-height:60px}
@@ -244,8 +296,10 @@ details.rw.sr .det{padding:0 12px 12px}
   <div id="view-list" style="display:flex;flex-direction:column;gap:16px">
     <div id="next"></div>
     <div class="counts" id="today"></div>
+    <div id="diffbar"></div>
     <div class="ctabs" id="ctabs" role="tablist" aria-label="カード種"></div>
     <div class="sh" id="sched-head"></div>
+    <div id="sumbar"></div>
     <div class="filters" id="filters">
       <select id="f-card" aria-label="カード種" hidden></select>
       <select id="f-type" aria-label="販売方法">
@@ -343,13 +397,14 @@ const safeUrl = (u) => /^https?:\/\//.test(u || "") ? u : null;
 const NOW = new Date();
 const H = 3600e3;
 const TYPE = {lottery:"抽選", first_come:"先着", restock:"再販", store:"店頭"};
-const ACTIVE = DATA.active_cards || ["pokemon", "onepiece", "yugioh", "naruto", "topps"];
-const SHORT = {pokemon: "ポケモン", onepiece: "ワンピース", yugioh: "遊戯王", naruto: "ナルト", topps: "Topps", gundam: "ガンダム", dbfw: "DBFW"};
+const ACTIVE = DATA.active_cards || ["pokemon", "onepiece", "topps", "yugioh", "unionarena", "naruto"];
+const SHORT = {pokemon: "ポケモン", onepiece: "ワンピース", yugioh: "遊戯王", unionarena: "ユニオンアリーナ", naruto: "ナルト", topps: "Topps", gundam: "ガンダム", dbfw: "DBFW"};
 const EMB = {
   pokemon: {t: "POKÉ<br>MON", c: "linear-gradient(135deg,#ffcb05,#3b5ba7)"},
   onepiece: {t: "ONE<br>PIECE", c: "linear-gradient(135deg,#e53935,#7a1010)"},
   yugioh: {t: "遊戯王", c: "linear-gradient(135deg,#7e57c2,#2a1a5e)"},
   naruto: {t: "NARUTO", c: "linear-gradient(135deg,#ff9800,#bf360c)"},
+  unionarena: {t: "UNION<br>ARENA", c: "linear-gradient(135deg,#00acc1,#1a237e)"},
   topps: {t: "Topps", c: "linear-gradient(135deg,#d32f2f,#1e3a8a)"},
 };
 const embHTML = (c) => { const e = EMB[c] || {t: esc((SHORT[c] || c).slice(0, 4)), c: "linear-gradient(135deg,#556,#223)"}; return `<div class="emb" style="background:${e.c}"><span>${e.t}</span></div>`; };
@@ -487,8 +542,8 @@ try { markMeta = JSON.parse(localStorage.getItem(LS_META) || "{}"); } catch (e) 
 let histFilter = "";
 let histDirty = false;
 function snapOf(id) {
-  const it = [...DATA.listings, ...entryListings()].find((x) => x.id === id);
-  if (it) return {shop: it.shop, product_name: it.product_name, card_type: it.card_type, end_at: it.end_at || null, result_at: it.result_at || null, source_url: it.source_url || null};
+  const it = itemsRaw().find((x) => x.id === id);
+  if (it) return {shop: it.shop, product_name: it.product || it.product_name, card_type: it.card_type, end_at: it.end_at || null, result_at: it.result_at || null, source_url: it.apply_url || it.source_url || null};
   return (markMeta[id] && markMeta[id].snap) || null;
 }
 async function persistMark(id) {
@@ -566,101 +621,188 @@ async function hideItem(target, label, card, btn) {
 // 消した項目と、応募済みにした項目（履歴タブへ移る）は締切の一覧に出さない
 const visibleListings = () => { const h = hiddenItems(); return [...DATA.listings, ...entryListings()].filter((it) => !h.has("l:" + it.id) && !marks[it.id]); };
 
-// ---- 抽選・販売 ----
+// ---- 抽選・販売（確認済みの抽選・まとめサイト掲載のみの情報・予想・自分で追加したものを、同じ形にそろえて並べる） ----
+const CONF = {
+  official: ["公式確認済み", "c-off"], shop: ["販売店情報", "c-shop"],
+  aggregator: ["未確認（まとめサイト掲載のみ）", "c-agg"], predicted: ["予想", "c-pred"], mine: ["未確認（利用者登録）", "c-agg"],
+};
+const PICK = {
+  miyazaki: ["宮崎受取可", "p-mz"], store_unknown: ["店頭受取（県内の受取店は未確認）", "p-su"],
+  online: ["オンライン完結", "p-on"], outside: ["県外受取のみ", "p-out"],
+};
+const YEAR_FMT = new Intl.DateTimeFormat("ja-JP", {timeZone: "Asia/Tokyo", year: "numeric"});
+function fmtY(s, withTime = true) {      // 年入りの日時（日本時間）
+  if (!s) return null;
+  const y = YEAR_FMT.format(new Date(s)).replace(/\D/g, ""), p = JPARTS(s);
+  const t = withTime && !(p.hour === "00" && p.minute === "00") ? ` ${p.hour}:${p.minute}` : "";
+  return `${y}年${p.month}月${p.day}日(${p.weekday})${t}`;
+}
+// 残り時間：あと○日○時間（24時間未満は時間と分）。24時間以内は赤字にする
+function leftDH(s) {
+  const ms = new Date(s) - NOW;
+  if (ms <= 0) return "締切済み";
+  const mins = Math.floor(ms / 60000), d = Math.floor(mins / 1440), h = Math.floor((mins % 1440) / 60), m = mins % 60;
+  return d > 0 ? `あと${d}日${h}時間` : h > 0 ? `あと${h}時間${m}分` : `あと${m}分`;
+}
+const urgent = (it) => it.end_at && new Date(it.end_at) > NOW && new Date(it.end_at) - NOW <= 24 * H;
+
+function normListing(it) {
+  return {...it, kind: "listing", product: it.product_name, conf: it.confidence || "shop", pickup_class: it.pickup_class || (it.pickup === "online" ? "online" : "miyazaki"),
+    pickup_place: it.pickup_area || (it.pickup === "online" ? "配送・オンライン" : null), buy_period: it.buy_period || null, checked_at: it.last_checked_at,
+    notice_url: it.source_url, source_label: hostOf(it.source_url), source_url2: it.source_url};
+}
+function normLead(u) {
+  const prod = u.product && u.product.length < 90 ? u.product : (u.product ? guessProduct(u) || u.product.slice(0, 60) : guessProduct(u));
+  return {id: "un-" + u.id, kind: "lead", card_type: u.card_type, shop: u.shop, product: prod, product_name: prod, sale_type: u.sale_type || "lottery", status: "open",
+    start_at: u.start_at, end_at: u.end_at, result_at: u.result_at, result_text: u.result_text, buy_period: u.buy_period, price: u.price, conditions: u.conditions,
+    pickup_class: u.pickup || "online", pickup_place: u.pickup_place, apply_url: u.apply_url, notice_url: u.apply_url ? null : u.hint_url, source_url: u.hint_url,
+    source_label: u.hint_url && /nyuka-now/.test(u.hint_url) ? "入荷Now（まとめサイト）" : (hostOf(u.hint_url) || "まとめサイト"), conf: u.confidence || "aggregator",
+    checked_at: u.reported_at, first_seen_at: u.reported_at, cities: [], reason: u.reason, _lead: u};
+}
+function normMine(it) {
+  return {...it, kind: "mine", product: it.product_name, conf: "mine", pickup_class: it.pickup === "online" ? "online" : "miyazaki", pickup_place: it.pickup_area || (it.pickup === "online" ? "配送・オンライン" : null),
+    checked_at: it.last_checked_at, notice_url: it.source_url, source_label: hostOf(it.source_url) || "利用者の登録", apply_url: it.apply_url || null};
+}
+const hostOf = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return ""; } };
+// 一覧に出す全項目（消した項目は除く。応募済みは薄く表示するので残す）
+function allItems() {
+  const h = hiddenItems();
+  return [
+    ...DATA.listings.filter((it) => !h.has("l:" + it.id)).map(normListing),
+    ...unvList().map(normLead),
+    ...entryListings().filter((it) => !h.has("l:" + it.id) && it.mine !== "memo").map(normMine),
+  ];
+}
+const itemsRaw = () => [...DATA.listings.map(normListing), ...DATA.unverified.map(normLead), ...entryListings().map(normMine)];
+const notDone = (it) => stateOf(it).key !== "done";
+
 function filtered() {
   const card = $("f-card").value, type = $("f-type").value, pickup = $("f-pickup").value, city = $("f-city").value, showClosed = $("f-closed").checked;
-  return visibleListings().filter((it) => {
+  return allItems().filter((it) => {
     if (card && it.card_type !== card) return false;
     if (type && it.sale_type !== type) return false;
-    if (pickup && it.pickup !== pickup) return false;
+    if (pickup === "store" && !["miyazaki", "store_unknown"].includes(it.pickup_class)) return false;
+    if (pickup === "online" && it.pickup_class !== "online") return false;
     if (city && !(it.cities || []).includes(city)) return false;
     if (!showClosed && stateOf(it).key === "done") return false;
     if (!showClosed && it.memo_old) return false;
     return true;
   }).sort((a, b) => {
-    // 新着（24時間以内）→ 締切が近い順
-    const na = NOW - new Date(a.first_seen_at) < 24 * H, nb = NOW - new Date(b.first_seen_at) < 24 * H;
     const da = stateOf(a).key === "done", dbb = stateOf(b).key === "done";
     if (da !== dbb) return da ? 1 : -1;
-    const ea = a.end_at ? new Date(a.end_at) : Infinity, eb = b.end_at ? new Date(b.end_at) : Infinity;
-    if (ea !== eb) return ea - eb;
-    return (nb ? 1 : 0) - (na ? 1 : 0);
+    const ea = a.end_at ? new Date(a.end_at).getTime() : Infinity, eb = b.end_at ? new Date(b.end_at).getTime() : Infinity;
+    return ea - eb;                       // 締切が近い順
   });
 }
 
 function dateCell(cls, label, s, extra = "") {
   const P = JPARTS(s);
   const midnight = P.hour === "00" && P.minute === "00";
-  return `<div class="dc ${cls}"><span class="dl">${label}</span><span class="dd">${P.month}/${P.day}</span><span class="dw">(${P.weekday})${midnight ? "" : " " + P.hour + ":" + P.minute}</span>${extra}</div>`;
+  const y = YEAR_FMT.format(new Date(s)).replace(/\D/g, "");
+  return `<div class="dc ${cls}"><span class="dl">${label}</span><span class="dd">${P.month}/${P.day}</span><span class="dw">(${P.weekday})${midnight ? "" : " " + P.hour + ":" + P.minute}</span><span class="dy">${y}年</span>${extra}</div>`;
 }
 const noneCell = (cls, label, text) => `<div class="dc ${cls} none"><span class="dl">${label}</span><span class="dd">${text}</span></div>`;
+const UNK = '<span class="unk">未確認</span>';
+const yen = (n) => `${Number(n).toLocaleString()}円`;
+
 function itemHTML(it) {
-  const st = it.mine === "memo" ? {key: "open", label: "店頭で確認"} : stateOf(it);
-  const isNew = NOW - new Date(it.first_seen_at) < 24 * H;
-  const price = it.price ? `${it.price.toLocaleString()}円` : "価格未確認";
-  const lp = it.is_list_price === 1 ? "（定価）" : (it.is_list_price === null ? "（定価未確認）" : "");
-  const period = [fmt(it.start_at), fmt(it.end_at)].some(Boolean) ? `${fmt(it.start_at) || "?"} 〜 ${fmt(it.end_at) || "未定"}` : "未定";
-  const src = safeUrl(it.source_url), apply = safeUrl(it.apply_url);
+  const st = stateOf(it);
   const m = marks[it.id];
-  const MK = {applied: "応募済", won: "当選", lost: "落選"};
-  const btn = (k, label) => `<button type="button" data-mark="${k}" data-id="${esc(it.id)}" aria-pressed="${!!m}">${label}</button>`;
-  const stock = it.status === "in_stock" && it.mine !== "memo";
-  const kind = it.mine === "memo" ? "k-mine" : stock ? "k-rel" : it.pickup === "store" ? "k-jp" : "k-pre";
-  const hot = it.end_at && st.key !== "done" && st.key !== "wait" && new Date(it.end_at) - NOW < 48 * H;
+  const stock = it.status === "in_stock";
+  const hot = urgent(it);
+  const pk = PICK[it.pickup_class] || PICK.online, cf = CONF[it.conf] || CONF.aggregator;
+  const isNew = NOW - new Date(it.first_seen_at) < 24 * H;
+  const apply = safeUrl(it.apply_url), notice = safeUrl(it.notice_url), src = safeUrl(it.source_url);
+  // 直リンク：応募ページ → 告知ページ → 出典ページの順
+  const go = apply ? ["応募ページ", apply] : notice ? ["告知ページ", notice] : src ? ["出典ページ", src] : null;
   let d1;
-  if (it.mine === "memo") d1 = dateCell("", "見た日", it.last_checked_at);
-  else if (stock) d1 = `<div class="dc d1 gold"><span class="dl">状況</span><span class="dd" style="font-size:17px">入荷</span><span class="dw">${ago(it.last_checked_at)}確認</span></div>`;
+  if (stock) d1 = `<div class="dc d1 gold"><span class="dl">状況</span><span class="dd" style="font-size:17px">入荷</span><span class="dw">${ago(it.checked_at)}確認</span></div>`;
   else if (st.key === "wait" && it.start_at) d1 = dateCell("d1", "受付開始", it.start_at);
-  else if (it.end_at) d1 = dateCell("d1" + (hot ? " hot" : ""), "締切", it.end_at, st.key === "done" ? "" : `<span class="cdn">${left(it.end_at)}</span>`);
-  else d1 = noneCell("d1", "締切", "未定");
-  if (!d1.includes('class="dc d1')) d1 = d1.replace('class="dc ', 'class="dc d1 ');
-  const d2 = it.result_at ? dateCell("d2", "当選発表", it.result_at) : noneCell("d2", "当選発表", "未発表");
+  else if (it.end_at) d1 = dateCell("d1" + (hot ? " hot urgent" : ""), "締切", it.end_at, st.key === "done" ? "" : `<span class="cdn${hot ? " redt" : ""}">${leftDH(it.end_at)}</span>`);
+  else d1 = noneCell("d1", "締切", "未確認");
+  const d2 = it.result_at ? dateCell("d2", "当選発表", it.result_at) : noneCell("d2", "当選発表", esc(it.result_text || "未確認"));
   const badge = stock ? '<span class="bdg gold">販売中</span>' : `<span class="bdg blue">${TYPE[it.sale_type] || "受付"}</span>`;
-  const stt = st.key === "done" || st.key === "soon" || st.key === "wait" || st.key === "warn" ? `<span class="stt st-${st.key}">${st.label}</span>` : "";
-  return `<details class="rw sr ${kind} ${st.key === "done" ? "closed" : ""}">
-    <summary>${picOrEmb(it.card_type, it.product_name)}
-      <div class="mid"><div class="bd">${badge}${it.pickup === "store" ? '<span class="bdg red">宮崎県内</span>' : ""}${stt}${isNew && !it.mine ? '<span class="bdg grn">新着</span>' : ""}</div>
-        <b class="ttl">${esc(it.product_name)}</b>
-        <span class="sub">${esc(it.shop)} ・ ${price}${st.key === "wait" && it.end_at ? ` ・ 締切 ${esc(fmt(it.end_at))}` : ""}</span>
-        <span class="tags">${cardTab === "home" ? `<span class="tag">${esc(DATA.card_names[it.card_type] || it.card_type)}</span>` : ""}
-        ${isForm(it.source_url) || isForm(it.apply_url) ? '<span class="tag warn">Googleフォーム</span>' : ""}
-        <span class="tag">${it.pickup === "store" ? "店頭受取" : "配送"}</span>
-        ${it.mine ? `<span class="tag mine">${it.mine === "memo" ? "自分のメモ" : it.from_unv ? "未確認→自分で確認" : "自分で追加"}</span>` : ""}
-        ${stale(it) ? '<span class="tag warn">要確認</span>' : ""}${it.memo_old ? '<span class="tag warn">古い情報</span>' : ""}
-        ${m ? `<span class="mk">● ${MK[m]}</span>` : ""}</span></div>
+  const stt = ["soon", "wait", "warn"].includes(st.key) ? `<span class="stt st-${st.key}">${st.label}</span>` : "";
+  const period = (it.start_at || it.end_at) ? `${fmtY(it.start_at) || "未確認"} 〜 ${fmtY(it.end_at) || "未確認"}` : null;
+  const resultTxt = it.result_at ? fmtY(it.result_at) : it.result_text || null;
+  const priceTxt = it.price ? yen(it.price) + (it.is_list_price === 1 ? "（定価）" : it.is_list_price === null && it.kind === "listing" ? "（定価か未確認）" : "") : null;
+  const row = (k, v) => `<dt>${k}</dt><dd>${v ? (typeof v === "string" && v.startsWith("<") ? v : esc(v)) : UNK}</dd>`;
+  const links = [apply && ["応募ページ", apply], notice && notice !== apply && ["告知ページ", notice], src && src !== apply && src !== notice && ["出典ページ", src]].filter(Boolean);
+  return `<details class="rw sr ${stock ? "k-rel" : it.pickup_class === "online" ? "k-pre" : it.pickup_class === "outside" ? "k-out" : "k-jp"} ${st.key === "done" ? "closed" : ""} ${m ? "dim" : ""} ${it.conf === "predicted" ? "k-pred" : ""}">
+    <summary>${picOrEmb(it.card_type, it.product)}
+      <div class="mid"><div class="bd">${badge}<span class="cf ${cf[1]}">${cf[0]}</span><span class="pk ${pk[1]}">${pk[0]}</span>${stt}${isNew && it.kind !== "mine" ? '<span class="bdg grn">新着</span>' : ""}</div>
+        <b class="ttl">${esc(it.shop)}<span class="prod">${esc(it.product)}</span></b>
+        <span class="sub">${esc(DATA.card_names[it.card_type] || it.card_type)} ・ ${it.price ? yen(it.price) : "価格未確認"}${it.buy_period ? ` ・ 購入 ${esc(it.buy_period)}` : ""}</span>
+        <span class="acts2">${go ? `<a class="go" href="${esc(go[1])}" target="_blank" rel="noopener">${go[0]} ↗</a>` : '<span class="small muted">リンクなし</span>'}
+          <button type="button" class="chk" data-mark="applied" data-id="${esc(it.id)}" aria-pressed="${!!m}"><span class="bx">${m ? "✓" : ""}</span>応募済み</button></span></div>
       ${d1}${d2}
     </summary>
     <div class="det">
-      <dl>
-        ${it.mine === "memo" ? "" : `<dt>受付</dt><dd class="mono">${period}</dd>`}
-        ${it.result_at ? `<dt>当選発表</dt><dd class="mono">${esc(fmtResult(it.result_at))}</dd>` : ""}
-        <dt>価格</dt><dd>${price}${lp}</dd>
-        ${it.pickup === "store" && it.pickup_area ? `<dt>受取</dt><dd>${esc(it.pickup_area)}</dd>` : ""}
-        ${it.conditions ? `<dt>条件</dt><dd>${esc(it.conditions)}</dd>` : ""}
-        ${it.note ? `<dt>メモ</dt><dd>${esc(it.note)}</dd>` : ""}
-        <dt>${it.mine === "memo" ? "見た日時" : it.mine ? "登録" : "最終確認"}</dt><dd class="mono">${fmt(it.last_checked_at)}（${ago(it.last_checked_at)}）</dd>
+      <dl class="f8">
+        ${row("価格", priceTxt)}
+        ${row("応募期間", period)}
+        ${row("当選発表", resultTxt)}
+        ${row("購入期間", it.buy_period)}
+        ${row("受取場所", [pk[0], it.pickup_place].filter(Boolean).join("：") || null)}
+        ${row("応募条件", it.conditions)}
+        ${row("出典", it.source_url ? `<a href="${esc(it.source_url)}" target="_blank" rel="noopener">${esc(it.source_label || hostOf(it.source_url))} ↗</a>` : (it.kind === "mine" ? "利用者の登録" : null))}
+        ${row("最終確認日時", it.checked_at ? `${fmtY(it.checked_at)}（${ago(it.checked_at)}）` : null)}
       </dl>
+      ${it.note ? `<div class="note">${esc(it.note)}</div>` : ""}
       ${it.verify_status && it.verify_status !== "ok" ? `<div class="note">${VERIFY[it.verify_status] || it.verify_status}${it.verify_note ? "：" + esc(it.verify_note) : ""}</div>` : ""}
+      ${it.reason ? `<div class="small muted">${esc(it.reason)}</div>` : ""}
       <div class="acts">
-        ${src ? `<a href="${esc(src)}" target="_blank" rel="noopener">${isForm(src) ? "応募フォーム" : "一次情報"} ↗</a>` : ""}
-        ${apply && apply !== src ? `<a href="${esc(apply)}" target="_blank" rel="noopener">応募ページ ↗</a>` : ""}
-        <span class="marks">${btn("applied", "応募済み")}</span>${m ? `<a href="#hist" class="small">応募履歴で当落を記録</a>` : ""}
-        ${it._entry ? `<button type="button" class="link" data-del="${esc(it._entry)}">削除</button>` : `<button type="button" class="link" data-hide="l:${esc(it.id)}" data-hshop="${esc(it.shop)}" data-hprod="${esc(it.product_name)}" data-hcard="${esc(it.card_type)}">この項目を消す</button>`}
+        ${links.map(([l, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${l} ↗</a>`).join("")}
+        ${it.end_at && st.key !== "done" ? `<a class="link2" target="_blank" rel="noopener" href="${esc(gcalUrl(it))}">締切24時間前の通知（Googleカレンダーに追加）</a>` : ""}
+        ${m ? `<a href="#hist" class="small">応募履歴で当落を記録</a>` : ""}
+        ${it._entry ? `<button type="button" class="link" data-del="${esc(it._entry)}">削除</button>` : it.kind === "lead" ? `<button type="button" class="link" data-unv-hide="${esc(String(it._lead.id))}">この未確認を消す</button>` : `<button type="button" class="link" data-hide="l:${esc(it.id)}" data-hshop="${esc(it.shop)}" data-hprod="${esc(it.product)}" data-hcard="${esc(it.card_type)}">この項目を消す</button>`}
       </div>
     </div>
   </details>`;
 }
 
-function renderGroup(el, title, items, emptyText) {
-  el.innerHTML = `<div class="ghead"><h2>${title}</h2><span class="count">${items.length}件</span></div>` +
-    (items.length ? `<div class="board sched">${items.map(itemHTML).join("")}</div>` : `<div class="empty">${emptyText}</div>`);
+// 分類ごとの見出し付きのまとまり
+function groupHTML(title, cls, items, emptyText, sub = "") {
+  return `<section class="grp ${cls}"><div class="ghead"><h2>${title}</h2><span class="count">${items.length}件${sub}</span></div>` +
+    (items.length ? `<div class="board sched">${items.map(itemHTML).join("")}</div>` : (emptyText ? `<div class="empty">${emptyText}</div>` : "")) + "</section>";
+}
+// 件数の集計（冒頭の「宮崎県内で受取できる抽選：○件」など）
+function tally(items) {
+  const open = items.filter((it) => notDone(it) && it.conf !== "predicted" && it.status !== "in_stock");
+  const c = (k) => open.filter((it) => it.pickup_class === k);
+  return {open, mz: c("miyazaki"), su: c("store_unknown"), on: c("online"), out: c("outside"), hot: open.filter(urgent), todo: open.filter((it) => !marks[it.id])};
+}
+function sumHTML(items, label) {
+  const t = tally(items);
+  return `<div class="sumbar"><div class="sumbig"><span class="sl">宮崎県内で受取できる抽選</span><b>${t.mz.length}</b><span class="su">件</span></div>
+    <div class="sumsub">${t.su.length ? `受取店の県内可否が未確認：<b>${t.su.length}</b>件 ・ ` : ""}オンライン完結：<b>${t.on.length}</b>件 ・ 県外受取のみ：<b>${t.out.length}</b>件 ・ <span class="${t.hot.length ? "redt" : ""}">24時間以内の締切：<b>${t.hot.length}</b>件</span> ・ 未応募：<b>${t.todo.length}</b>件</div></div>`;
+}
+function renderLotteries(items, brandLabel) {
+  const live = items.filter((it) => notDone(it) && it.conf !== "predicted" && it.status !== "in_stock");
+  const stock = items.filter((it) => notDone(it) && it.status === "in_stock" && it.conf !== "predicted");
+  const pred = items.filter((it) => notDone(it) && it.conf === "predicted");
+  const by = (k) => live.filter((it) => (k === "mz" ? ["miyazaki", "store_unknown"].includes(it.pickup_class) : it.pickup_class === k));
+  const mz = by("mz"), su = mz.filter((it) => it.pickup_class === "store_unknown").length;
+  const none = !live.length && !stock.length && !pred.length;
+  let h = "";
+  if (none) h += `<div class="empty big0">${esc(brandLabel)}：受付中の抽選なし</div>`;
+  else {
+    if (!live.length) h += `<div class="empty big0">${esc(brandLabel)}：受付中の抽選なし</div>`;
+    h += groupHTML("宮崎受取可", "g-mz", mz, `${esc(brandLabel)}で、宮崎県内で受取できる受付中の抽選はありません。`, su ? `（受取店の県内可否が未確認 ${su}件を含む）` : "");
+    h += groupHTML("オンライン完結", "g-on", by("online"), `${esc(brandLabel)}で、オンラインで完結する受付中の抽選はありません。`);
+    const out = by("outside");
+    if (out.length) h += groupHTML("県外受取のみ", "g-out", out, "");
+    if (stock.length) h += groupHTML("販売中（在庫あり）", "g-stock", stock, "");
+    if (pred.length) h += groupHTML("予想（公式では未確認・日程表などからの予想）", "g-pred", pred, "");
+  }
+  return h;
 }
 
 // ---- 応募履歴（「応募済み」を押したものの当落とメモ） ----
 function renderHistory() {
   const ae = document.activeElement;
   if (ae && ae.classList && ae.classList.contains("mem")) { histDirty = true; return; }
-  const all = [...DATA.listings, ...entryListings()];
+  const all = itemsRaw().map((x) => ({...x, product_name: x.product || x.product_name}));
   const ST = {applied: "結果待ち", won: "当選", lost: "落選"};
   const rows = Object.keys(marks).map((id) => {
     const meta = markMeta[id] || {};
@@ -692,7 +834,7 @@ function renderHistory() {
 }
 
 function renderCtabs() {
-  const vis = visibleListings().filter((it) => !it.memo_old && stateOf(it).key !== "done");
+  const vis = allItems().filter((it) => !it.memo_old && notDone(it) && it.conf !== "predicted");
   const tabs = [["home", "ホーム", ""], ...ACTIVE.map((k) => [k, SHORT[k] || DATA.card_names[k] || k, vis.filter((it) => it.card_type === k).length])];
   $("ctabs").innerHTML = tabs.map(([k, label, n]) => `<button type="button" role="tab" data-ctab="${k}" aria-selected="${k === cardTab}">${esc(label)}${n === "" ? "" : `<span class="ct-n">${n}</span>`}</button>`).join("");
 }
@@ -717,7 +859,7 @@ function renderSchedHead(rows, prods) {
   $("sched-head").innerHTML = `<span class="kicker">${home ? "ホーム" : "抽選・販売スケジュール"}</span>
     <div class="top"><div><h2>${esc(name)}</h2><div class="range${noDate ? " mute" : ""}">${esc(range)}</div></div>
     <div class="legend"><span class="bdg blue">抽選・先着</span><span class="bdg gold">販売中・発売</span><span class="bdg red">宮崎県内</span></div></div>
-    <div class="note">日時はすべて日本時間 ・ 価格は店の表示どおり ・ 一次情報（店の公式ページ）で確認できたものだけを載せています</div>`;
+    <div class="note">日時はすべて日本時間 ・ 価格は店の表示どおり ・ 情報の確度は「公式確認済み／販売店情報／未確認（まとめサイト掲載のみ）／予想」のラベルで区別しています</div>`;
   const b = JPARTS(DATA.built_at);
   $("sched-foot").innerHTML = `${NOW.getFullYear()}年${b.month}月${b.day}日 ${b.hour}:${b.minute} 時点 ・ 各店・各社の公式発表（変更の可能性あり）<br>青＝抽選・先着の受付 ／ 金＝販売中・発売予定 ／ 赤＝宮崎県内の店で受取<br>一次情報で裏が取れていないものは「未確認」タブに分けています。`;
 }
@@ -734,49 +876,99 @@ function productsFor(card) {
   return (DATA.products || []).filter((p) => (!card || p.card_type === card) && !hidp.has(prodKey(p)));
 }
 function renderHome() {
-  const vis = visibleListings().filter((it) => !it.memo_old);
+  const items = allItems();
   const tiles = ACTIVE.map((k) => {
-    const live = vis.filter((it) => it.card_type === k && stateOf(it).key !== "done");
-    const nxt = live.filter((it) => it.end_at && stateOf(it).key !== "wait" && stateOf(it).key !== "done").sort((a, b) => new Date(a.end_at) - new Date(b.end_at))[0];
+    const mine = items.filter((it) => it.card_type === k);
+    const live = mine.filter((it) => notDone(it) && it.conf !== "predicted" && it.status !== "in_stock");
+    const mz = live.filter((it) => it.pickup_class === "miyazaki").length;
+    const nxt = live.filter((it) => it.end_at && stateOf(it).key !== "wait").sort((a, b) => new Date(a.end_at) - new Date(b.end_at))[0];
     const pr = productsFor(k).slice().sort((a, b) => (releaseDate(a) || 8e15) - (releaseDate(b) || 8e15)).map((p) => imgFor(k, p.product_name)).find(Boolean)
       || (DATA.product_images || []).filter((x) => x.card_type === k).map((x) => x)[0] || null;   // 直近の発売予定の画像（なければ、そのカードの画像のどれか）
     const face = pr ? `<span class="emb pic${pr.alpha ? " alpha" : ""}"><img src="${pr.image}" alt="" loading="lazy"></span>` : embHTML(k);
     return `<button type="button" class="tile" data-tab="${k}">${face}<div><b>${esc(SHORT[k] || k)}</b>
-      <div class="nums"><span><b>${live.length}</b>受付中</span><span><b>${productsFor(k).length}</b>発売予定</span><span><b>${unvList().filter((u) => u.card_type === k).length}</b>未確認</span></div></div>
-      ${nxt ? `<div class="nx">次の締切 ${esc(fmt(nxt.end_at))} ${esc(nxt.shop)}</div>` : ""}</button>`;
+      ${live.length ? `<div class="nums"><span><b>${live.length}</b>受付中</span>${mz ? `<span class="mzn"><b>${mz}</b>宮崎受取可</span>` : ""}<span><b>${productsFor(k).length}</b>発売予定</span></div>`
+        : `<div class="nums"><span class="none0">受付中の抽選なし</span><span><b>${productsFor(k).length}</b>発売予定</span></div>`}</div>
+      ${nxt ? `<div class="nx${urgent(nxt) ? " redt" : ""}">次の締切 ${esc(fmtY(nxt.end_at))}（${leftDH(nxt.end_at)}）${esc(nxt.shop)}</div>` : ""}</button>`;
   }).join("");
-  const soon = vis.filter((it) => {
-    const s = stateOf(it);
-    if (s.key === "done") return false;
-    return it.status === "in_stock" || (it.end_at && new Date(it.end_at) - NOW < 14 * 24 * H);
-  }).sort((a, b) => (new Date(a.end_at || 8e15)) - (new Date(b.end_at || 8e15))).slice(0, 8);
   const rel = productsFor("").filter((p) => { const d = releaseDate(p); return d && d - NOW < 45 * 24 * H; }).sort((a, b) => releaseDate(a) - releaseDate(b)).slice(0, 8);
   const hero = productsFor("").map((p) => ({...p, pic: imgFor(p.card_type, p.product_name)})).filter((p) => p.pic).sort((a, b) => (releaseDate(a) || 8e15) - (releaseDate(b) || 8e15)).slice(0, 10);
   const heroHTML = hero.length ? `<div class="hero" aria-label="これから発売の商品">${hero.map((p) => { const d = releaseDate(p);
     return `<button type="button" class="hc" data-tab="${esc(p.card_type)}"><span class="hi${p.pic.alpha ? " alpha" : ""}"><img src="${p.pic.image}" alt="" loading="lazy"></span><span class="hd">${d ? `${d.getMonth() + 1}/${d.getDate()} 発売` : "発売日未定"}</span><span class="ht">${esc(p.product_name.replace(/^ONE PIECEカードゲーム\s*/, ""))}</span></button>`; }).join("")}</div>` : "";
+  const sorted = items.slice().sort((a, b) => (a.end_at ? new Date(a.end_at).getTime() : Infinity) - (b.end_at ? new Date(b.end_at).getTime() : Infinity));
   $("home").innerHTML = heroHTML + `<div class="tiles">${tiles}</div>
-    <div class="group" id="home-soon" style="margin-top:14px"></div><div class="group" id="home-rel" style="margin-top:14px"></div>`;
-  renderGroup($("home-soon"), "近日の締切・販売中", soon, "2週間以内に締切の抽選や、いま買える在庫はありません。カードのタブで全体を見られます。");
+    <div class="homelist" id="home-list"></div><div class="group" id="home-rel" style="margin-top:14px"></div>`;
+  $("home-list").innerHTML = renderLotteries(sorted, "全ブランド");
   $("home-rel").innerHTML = `<div class="ghead"><h2>近日発売（45日以内）</h2><span class="count">${rel.length}件</span></div>` +
     (rel.length ? `<div class="board sched">${rel.map((p) => productRowHTML(p)).join("")}</div>` : '<div class="empty">45日以内に発売の商品は登録されていません。</div>');
+}
+function renderDiffBar() {
+  const d = DATA.diff || {};
+  const el = $("diffbar");
+  if (!d.since) { el.innerHTML = ""; return; }
+  const lab = {new: "新着", changed: "変更", ended: "終了"};
+  const n = (k) => (d[k] || []).length;
+  const li = (k) => (d[k] || []).map((x) => `<li><span class="dk ${k}">${lab[k]}</span> ${esc(DATA.card_names[x.card_type] || x.card_type)} ・ ${esc(x.shop || "")} ・ ${esc(String(x.product || "").slice(0, 60))}</li>`).join("");
+  const any = n("new") + n("changed") + n("ended");
+  el.innerHTML = `<details class="difbar${any ? "" : " none"}"><summary>前回更新（${esc(fmtY(d.since))}）から：<b class="dk new">新着 ${n("new")}</b> ／ <b class="dk changed">変更 ${n("changed")}</b> ／ <b class="dk ended">終了 ${n("ended")}</b>${any ? "" : "（変化なし）"}</summary>
+    ${any ? `<ul>${li("new")}${li("changed")}${li("ended")}</ul>` : ""}<div class="small muted">締切を過ぎた抽選は、自動で一覧から外れます（「終了も表示」で見られます）。</div></details>`;
 }
 function renderList() {
   const home = cardTab === "home";
   $("home").hidden = !home;
   $("filters").hidden = home;
-  const rows = home ? [] : filtered();
+  const rows = home ? allItems() : filtered();
   const prods = home ? [] : productsFor(cardTab);
   renderSchedHead(rows, prods);
-  ["g-store", "g-online", "g-upcoming"].forEach((id) => { if (home) $(id).hidden = true; });
+  renderDiffBar();
+  ["g-store", "g-online", "g-upcoming"].forEach((id) => { $(id).hidden = true; });
+  $("sumbar").innerHTML = sumHTML(home ? rows : rows, home ? "全ブランド" : (DATA.card_names[cardTab] || cardTab)) + icsBarHTML(rows);
   if (home) { renderHome(); return; }
-  const pickup = $("f-pickup").value;
-  $("g-store").hidden = pickup === "online";
-  $("g-online").hidden = pickup === "store" || !!$("f-city").value;
+  $("g-store").hidden = false; $("g-store").innerHTML = renderLotteries(rows, SHORT[cardTab] || DATA.card_names[cardTab] || cardTab);
   $("g-upcoming").hidden = false;
-  renderGroup($("g-store"), "宮崎県内の店で受取", rows.filter((r) => r.pickup === "store"),
-    "いま一次情報で確認できた県内の店の抽選はありません。「未確認」タブに、裏が取れていない県内の情報があります。");
-  renderGroup($("g-online"), "通販・アプリ（全国から応募）", rows.filter((r) => r.pickup === "online"), "条件に合う抽選・販売はありません。");
   renderUpcoming();
+}
+// ---- 締切24時間前の通知：カレンダー用ファイル（.ics）。ページ自体はスマホにプッシュ通知を出せないため、カレンダーアプリの通知を使う ----
+function icsBarHTML(items) {
+  const n = items.filter((it) => it.end_at && notDone(it) && it.conf !== "predicted" && !marks[it.id]).length;
+  return "";
+}
+function icsText(list) {
+  const z = (d) => new Date(d).toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
+  const esci = (s) => String(s || "").replace(/[\;,]/g, (c) => "\\" + c).replace(/\n/g, "\\n");
+  const ev = list.map((it) => {
+    const end = new Date(it.end_at);
+    return ["BEGIN:VEVENT", `UID:${it.id}@tcg-miyazaki`, `DTSTAMP:${z(NOW)}`, `DTSTART:${z(new Date(end - 30 * 60000))}`, `DTEND:${z(end)}`,
+      `SUMMARY:${esci("【締切】" + it.shop + " " + it.product)}`, `DESCRIPTION:${esci([DATA.card_names[it.card_type], "受取：" + ((PICK[it.pickup_class] || [""])[0]), safeUrl(it.apply_url || it.notice_url || it.source_url) || ""].join("\n"))}`,
+      "BEGIN:VALARM", "TRIGGER:-P1D", "ACTION:DISPLAY", `DESCRIPTION:${esci("締切24時間前：" + it.shop)}`, "END:VALARM",
+      "BEGIN:VALARM", "TRIGGER:-PT1H", "ACTION:DISPLAY", `DESCRIPTION:${esci("締切1時間前：" + it.shop)}`, "END:VALARM", "END:VEVENT"].join("\r\n");
+  });
+  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//tcg-miyazaki//JP", "CALSCALE:GREGORIAN", ...ev, "END:VCALENDAR"].join("\r\n");
+}
+function gcalUrl(it) {
+  const f = (t) => new Date(t).toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
+  const end = new Date(it.end_at).getTime();
+  const q = new URLSearchParams({action: "TEMPLATE", text: "【締切24時間前】" + (it.shop || "") + " " + (it.product_name || it.product || ""), dates: f(end - 86400000) + "/" + f(end - 86400000 + 1800000), details: "応募締切 " + it.end_at + (it.apply_url || it.url || it.source_url ? "\n" + (it.apply_url || it.url || it.source_url) : "")});
+  return "https://calendar.google.com/calendar/render?" + q.toString();
+}
+function saveIcs(id, btn) {
+  const all = allItems();
+  const list = id === "*" ? all.filter((it) => it.end_at && notDone(it) && it.conf !== "predicted" && !marks[it.id] && (!$("f-card").value || it.card_type === $("f-card").value)) : all.filter((it) => it.id === id);
+  if (!list.length) return;
+  const text = icsText(list);
+  const msg = (t) => { const o = btn.textContent; btn.textContent = t; setTimeout(() => { btn.textContent = o; }, 5000); };
+  const fname = id === "*" ? "tcg-deadlines.ics" : "tcg-deadline.ics";
+  const fallback = () => { try { navigator.clipboard.writeText(text); msg("保存できないため、内容をコピーしました"); } catch (e2) { msg("保存できませんでした"); } };
+  (async () => {
+    try {
+      const dl = window.claude && window.claude.use ? await window.claude.use("downloads") : null;
+      if (!dl) return fallback();
+      await dl.save({filename: fname, data: text});
+      msg("保存しました（開くとカレンダーに入ります）");
+    } catch (e) {
+      if (e && e.code === "declined") return;
+      fallback();
+    }
+  })();
 }
 
 // ---- これから発売（公式サイトで確認した発売予定。予約・抽選が始まったら上の一覧に出る） ----
@@ -801,20 +993,19 @@ function renderUpcoming() {
 }
 
 function renderToday() {
-  const live = visibleListings().filter((it) => !it.memo_old && it.end_at && !["done", "wait"].includes(stateOf(it).key)).sort((a, b) => new Date(a.end_at) - new Date(b.end_at));
-  const hid = hiddenItems();
-  const all = DATA.listings.filter((it) => !hid.has("l:" + it.id) && !marks[it.id] && stateOf(it).key !== "done");
-  const soon = all.filter((it) => it.end_at && new Date(it.end_at) - NOW < 48 * H);
+  const base = allItems().filter((it) => !it.memo_old && notDone(it) && it.conf !== "predicted" && it.status !== "in_stock" && !marks[it.id]);
+  const live = base.filter((it) => it.end_at && stateOf(it).key !== "wait").sort((a, b) => new Date(a.end_at) - new Date(b.end_at));
+  const soon = base.filter((it) => it.end_at && new Date(it.end_at) - NOW < 48 * H);
   const n = live[0];
   if (n) {
     const p = JPARTS(n.end_at);
-    $("next").innerHTML = `<div class="next"><span class="l">次の締切</span><span class="cd">${left(n.end_at)}</span>
-      <div class="big">${p.hour}:${p.minute}<small>${p.month}/${p.day}(${p.weekday})</small></div><div></div>
-      <div class="w">${esc(n.shop)} ・ ${esc(n.product_name)}</div></div>`;
+    $("next").innerHTML = `<div class="next"><span class="l">次の締切（未応募）</span><span class="cd${urgent(n) ? " redt" : ""}">${leftDH(n.end_at)}</span>
+      <div class="big">${p.hour}:${p.minute}<small>${esc(fmtY(n.end_at, false))}</small></div><div></div>
+      <div class="w">${esc(n.shop)} ・ ${esc(n.product)}</div></div>`;
   } else {
     $("next").innerHTML = `<div class="next none"><span class="l">次の締切</span><div class="big">受付中の抽選はありません</div></div>`;
   }
-  $("today").innerHTML = `<span><b>${all.length}</b>受付中・受付前</span><span class="hot"><b>${soon.length}</b>48時間以内</span><span data-unv><b>${unvList().length}</b>未確認</span>`;
+  $("today").innerHTML = `<span><b>${base.length}</b>受付中・受付前（未応募）</span><span class="hot"><b>${soon.length}</b>48時間以内</span><span data-unv><b>${unvList().length}</b>未確認の情報</span>`;
   const b = JPARTS(DATA.built_at);
   $("built").textContent = `${b.month}/${b.day} ${b.hour}:${b.minute} 更新`;
 }
@@ -857,7 +1048,7 @@ function parseUnv(u) {
 }
 function unvList() {
   const done = new Set(entries.filter((e) => e.from_unv != null).map((e) => String(e.from_unv)));
-  return DATA.unverified.filter((u) => !done.has(String(u.id)));
+  return DATA.unverified.filter((u) => !done.has(String(u.id)) && (!u.end_at || new Date(u.end_at) > NOW));   // 締切を過ぎたものは自動で外す
 }
 function renderUnv() {
   const ae = document.activeElement;
@@ -1189,7 +1380,8 @@ document.addEventListener("click", (e) => {
     if (um.dataset.confirm !== "1") { um.dataset.confirm = "1"; um.textContent = "本当に消す"; setTimeout(() => { um.dataset.confirm = ""; um.textContent = "履歴から消す"; }, 4000); return; }
     unmark(um.dataset.unmark); return;
   }
-  const b = e.target.closest("button[data-mark]"); if (b) setMark(b.dataset.id, b.dataset.mark, !!b.dataset.hist);
+  const ics = e.target.closest("button[data-ics]"); if (ics) { e.preventDefault(); saveIcs(ics.dataset.ics, ics); return; }
+  const b = e.target.closest("button[data-mark]"); if (b) { e.preventDefault(); setMark(b.dataset.id, b.dataset.mark, !!b.dataset.hist); }
   const d = e.target.closest("button[data-del]"); if (d) deleteEntry(d.dataset.del, d);
 });
 document.addEventListener("change", (e) => { const t = e.target.closest && e.target.closest("textarea[data-memo]"); if (t) setMemo(t.dataset.memo, t.value); });

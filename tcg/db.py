@@ -15,11 +15,11 @@ SCHEMA = ROOT / "db" / "schema.sql"
 STORES = ROOT / "stores_miyazaki.json"
 JST = timezone(timedelta(hours=9))
 
-CARD_TYPES = ("onepiece", "pokemon", "yugioh", "gundam", "dbfw", "naruto", "topps")
+CARD_TYPES = ("onepiece", "pokemon", "yugioh", "gundam", "dbfw", "naruto", "topps", "unionarena")
 CARD_NAMES = {
     "pokemon": "ポケモンカード", "onepiece": "ワンピースカード", "yugioh": "遊戯王OCG",
     "gundam": "ガンダムカード", "dbfw": "ドラゴンボール フュージョンワールド",
-    "naruto": "ナルトカード", "topps": "Topps 野球カード",
+    "naruto": "ナルトカード", "topps": "Topps 野球カード", "unionarena": "ユニオンアリーナ",
 }
 SALE_TYPES = ("lottery", "first_come", "restock", "store")
 STATUSES = ("upcoming", "open", "closed", "in_stock", "sold_out", "unknown")
@@ -67,6 +67,30 @@ def connect(path: Path = DB_PATH) -> sqlite3.Connection:
     cols = {r[1] for r in con.execute("PRAGMA table_info(unverified)")}
     if "apply_url" not in cols:  # 既存DBへの列追加
         con.execute("ALTER TABLE unverified ADD COLUMN apply_url TEXT")
+    # ユニオンアリーナ追加で listings の card_type の CHECK を作り直す（古いDBのみ）
+    sql = con.execute("SELECT sql FROM sqlite_master WHERE name='listings'").fetchone()
+    if sql and "unionarena" not in sql[0]:
+        con.executescript("""
+            ALTER TABLE listings RENAME TO listings_old;
+        """)
+        con.executescript(SCHEMA.read_text(encoding="utf-8"))
+        old_cols = [r[1] for r in con.execute("PRAGMA table_info(listings_old)")]
+        new_cols = [r[1] for r in con.execute("PRAGMA table_info(listings)")]
+        keep = ",".join(c for c in old_cols if c in new_cols)
+        con.execute(f"INSERT INTO listings ({keep}) SELECT {keep} FROM listings_old")
+        con.execute("DROP TABLE listings_old")
+        con.commit()
+    lcols = {r[1] for r in con.execute("PRAGMA table_info(listings)")}
+    for col in ("buy_period", "confidence"):
+        if col not in lcols:
+            con.execute(f"ALTER TABLE listings ADD COLUMN {col} TEXT")
+    ucols = {r[1] for r in con.execute("PRAGMA table_info(unverified)")}
+    for col, typ in (("product", "TEXT"), ("sale_type", "TEXT"), ("start_at", "TEXT"), ("end_at", "TEXT"), ("result_at", "TEXT"), ("result_text", "TEXT"),
+                     ("buy_period", "TEXT"), ("pickup", "TEXT"), ("pickup_place", "TEXT"), ("price", "INTEGER"),
+                     ("conditions", "TEXT"), ("confidence", "TEXT")):
+        if col not in ucols:
+            con.execute(f"ALTER TABLE unverified ADD COLUMN {col} {typ}")
+    con.commit()
     pcols = {r[1] for r in con.execute("PRAGMA table_info(products)")}
     if "image_url" not in pcols:
         con.execute("ALTER TABLE products ADD COLUMN image_url TEXT")
@@ -138,7 +162,7 @@ def validate(item: dict, stores: dict) -> dict:
 
 FIELDS = ("card_type", "product_name", "product_code", "product_id", "sale_type", "shop", "status",
           "start_at", "end_at", "result_at", "price", "is_list_price", "conditions", "pickup",
-          "pickup_area", "pickup_store_ids", "apply_url", "source_url", "found_via", "verified", "note")
+          "pickup_area", "pickup_store_ids", "apply_url", "source_url", "found_via", "verified", "note", "buy_period", "confidence")
 # 変更として報告する項目
 WATCHED = ("status", "start_at", "end_at", "result_at", "price", "conditions", "pickup_area", "source_url")
 

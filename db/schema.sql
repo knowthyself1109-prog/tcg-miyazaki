@@ -16,7 +16,7 @@ CREATE TABLE IF NOT EXISTS products (
 
 CREATE TABLE IF NOT EXISTS listings (
     id              TEXT PRIMARY KEY,        -- 商品＋店舗＋種別＋開始日から作るキー
-    card_type       TEXT NOT NULL CHECK (card_type IN ('onepiece','pokemon','yugioh','gundam','dbfw','naruto','topps')),
+    card_type       TEXT NOT NULL CHECK (card_type IN ('onepiece','pokemon','yugioh','gundam','dbfw','naruto','topps','unionarena')),
     product_name    TEXT NOT NULL,
     product_code    TEXT,
     product_id      TEXT REFERENCES products(id),
@@ -39,6 +39,8 @@ CREATE TABLE IF NOT EXISTS listings (
     verify_status   TEXT,                    -- ok / mismatch / unreachable / blocked（機械チェックの結果）
     verify_note     TEXT,
     note            TEXT,
+    buy_period      TEXT,                    -- 購入（支払い・受取）期間の文字列
+    confidence      TEXT,                    -- official / shop / aggregator / predicted
     needs_check     INTEGER NOT NULL DEFAULT 0,  -- 最終確認が古い → 要確認
     first_seen_at   TEXT NOT NULL,
     last_checked_at TEXT NOT NULL,
@@ -58,7 +60,26 @@ CREATE TABLE IF NOT EXISTS unverified (
     apply_url     TEXT,                      -- 応募フォーム（Googleフォームなど。わかる場合）
     reason        TEXT,
     reported_at   TEXT NOT NULL,
-    resolved      INTEGER NOT NULL DEFAULT 0
+    resolved      INTEGER NOT NULL DEFAULT 0,
+    -- 以下は一覧に並べるための構造化項目（まとめサイトの表などから拾う。わからないものは NULL）
+    product       TEXT,
+    sale_type     TEXT,
+    start_at      TEXT,
+    end_at        TEXT,
+    result_at     TEXT,
+    result_text   TEXT,                      -- 当選発表が日付でなく「12月中旬」などのとき
+    buy_period    TEXT,
+    pickup        TEXT,                      -- online / store_unknown / miyazaki / outside
+    pickup_place  TEXT,
+    price         INTEGER,
+    conditions    TEXT,
+    confidence    TEXT                       -- aggregator / predicted
+);
+
+-- 更新の記録など（前回公開した時刻を、差分表示に使う）
+CREATE TABLE IF NOT EXISTS meta (
+    key   TEXT PRIMARY KEY,
+    value TEXT
 );
 
 -- 収集・検証の実行記録（件数の急減を検知する）

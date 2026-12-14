@@ -4,7 +4,7 @@
 `ACTIVE_CARDS` にあるカード種を順番に担当する。
 
 ```
-ACTIVE_CARDS = pokemon onepiece yugioh naruto topps
+ACTIVE_CARDS = pokemon onepiece topps yugioh unionarena naruto
 ```
 （gundam dbfw はまだ対象外。足すときはここに書く）
 
@@ -33,7 +33,12 @@ ACTIVE_CARDS = pokemon onepiece yugioh naruto topps
 
 - Topps US の抽選（EQL。https://launches.topps.com/）：一覧ページ・各抽選ページは開けるが、受付期間・結果などのデータは bot 対策（Kasada）付きの API からしか取れず、これを回避しない。そのため抽選の期間は自動取得できない。各抽選ページ（`/en-US/launch/<スラッグ>`）の本文にある商品名・価格・1人あたりの上限・og:image は読めるので、新しい抽選ページが見つかったら unverified に「期間は未確認」で入れる。一覧ページが「No live launches」でも、データを取れていないだけのことがある（受付中がないとは言い切れない）
 
+- ユニオンアリーナ（unionarena）：公式サイト（union-arena.com / unionarena-tcg.com）はこの環境の許可ホストにない。抽選・予約は入荷Nowのまとめ（https://nyuka-now.com/archives/134874）から scan_shops.py で拾い、「未確認」に入れる。発売予定（products）は公式が読めるようになったら足す
 - 毎晩の巡回先（利用者の指定）：ファミマオンライン・ドラゴンスター通販・ゲオ・TSUTAYA。ゲオ（geo-online.co.jp は 403、抽選はゲオアプリ／GEO ID ログインの専用サイト）とTSUTAYA（公式サイト tsutaya.tsite.jp は開けるが抽選の告知は載らず、店ごとの掲示・アプリ・LINE。店舗ページ store.tsite.jp は 403）も同じ扱い。どちらも一次情報の画面は開けない（ファミマオンラインは海外からのアクセス不可、ドラゴンスター通販の応募ページは会員ログイン）ので、入荷Nowの各カードのまとめページ（pokemon 2459・ハドウシーカー 162248・onepiece 97393・yugioh 72605・naruto など）から、この2店の項目を毎回拾う。受付中・これから受付のものを unverified に入れる（店名・商品・受付期間・当選発表・受取方法。入荷Nowの文章は写さない）。受付期間が終わったものは入れない。裏が取れた（店の公式ページで見えた）ら listings に移す。締切が48時間以内のものは報告の先頭付近に書く
+
+- 確度のラベル（画面に出る）：公式確認済み＝ブランド公式・公式ストアのページで確認／販売店情報＝販売店の自分のページで確認／未確認（まとめサイト掲載のみ）＝入荷Nowなどの掲載だけ／予想＝日程表や過去の傾向からの予想（別枠）。listings の `confidence` に official/shop/predicted を入れてよい（空なら一次情報のURLから自動で決まる）。`listings` に `buy_period`（購入・受取期間）も入れる
+- 画面の差分表示：公開が終わったら必ず `python -m tcg mark-published` を実行する（前回公開からの新着・変更・終了を次回の冒頭に出すため）。手順は ingest → maintain → verify → report → build → 公開 → mark-published → commit → push
+- 取り込み済みの未確認で、受付が終わったものは画面から自動で外れる。締切が分からないまま3週間たったものも外れる
 
 ### 手順
 1. 公式サイトで、今後発売・再販される商品の一覧を更新する（上の「発売予定の集め方」）
@@ -91,7 +96,10 @@ python -m tcg maintain
 python -m tcg verify --card <card>
 python -m tcg report --card <card>
 python -m tcg build
+# （Artifact を公開したあと）
+python -m tcg mark-published
 ```
+`mark-published` は公開できたあとに実行する（次回の冒頭の「前回更新からの新着・変更・終了」の基準になる）。4店（ファミマオンライン・ドラゴンスター通販・ゲオ・TSUTAYA）の抽選は、収集のはじめに `python3 scripts/scan_shops.py --inbox` を実行し、できた `inbox/*-shops.json` も ingest する。
 report で `anomaly_zero: true`（前回あったのに0件）になった担当は、最後の報告に「異常」と書く。
 
 ## サイトから自分で追加されたもの（毎回最初に見る）

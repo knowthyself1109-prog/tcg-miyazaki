@@ -1,0 +1,50 @@
+{
+ "card_type": "onepiece",
+ "run_at": "2026-12-14T11:05:50+00:00",
+ "products": [],
+ "listings": [],
+ "unverified": [
+  {
+   "card_type": "onepiece",
+   "shop": "ドラゴンスター通販",
+   "product": "ONE PIECE カードゲーム エクストラブースター ONE PIECE Heroines Edition vol.2【EB-05】",
+   "summary": "ドラゴンスター通販 ONE PIECE カードゲーム エクストラブースター ONE PIECE Heroines Edition vol.2【EB-05】のWEB抽選（〜12月15日(火)23:59）",
+   "sale_type": "lottery",
+   "start_at": "2026-12-13T22:00:00+09:00",
+   "end_at": "2026-12-15T23:59:00+09:00",
+   "result_at": "2026-12-16T00:00:00+09:00",
+   "result_text": null,
+   "buy_period": "12/16(水)〜12/22(火)",
+   "pickup": "online",
+   "pickup_place": "配送・オンライン",
+   "price": null,
+   "conditions": "メンバーサービスの抽選申込みページから応募",
+   "apply_url": "https://dorasuta.membercard.jp/lottery",
+   "hint_url": "https://nyuka-now.com/archives/97393",
+   "found_via": "入荷Now（各種の抽選・予約情報まとめ）",
+   "confidence": "aggregator",
+   "reason": "一次情報で未確認（入荷Nowの掲載のみ）。応募ページは会員ログインなどが必要で、開かない"
+  },
+  {
+   "card_type": "onepiece",
+   "shop": "ファミマオンライン",
+   "product": "ONE PIECEカードゲーム ブースターパック 応答せよ、世界【OP-19】",
+   "summary": "ファミマオンライン ONE PIECEカードゲーム ブースターパック 応答せよ、世界【OP-19】のWEB抽選（〜12月14日(月)23:59）",
+   "sale_type": "lottery",
+   "start_at": "2026-12-08T10:00:00+09:00",
+   "end_at": "2026-12-14T23:59:00+09:00",
+   "result_at": "2026-12-16T00:00:00+09:00",
+   "result_text": null,
+   "buy_period": "2027/3/6(土)〜3/19(金)",
+   "pickup": "store_unknown",
+   "pickup_place": "ファミリーマート店舗（県内の店を選べるかは未確認）",
+   "price": null,
+   "conditions": "メルマガ会員限定",
+   "apply_url": "https://famima-online.family.co.jp/item?itemCode=100164041979699660",
+   "hint_url": "https://nyuka-now.com/archives/97393",
+   "found_via": "入荷Now（各種の抽選・予約情報まとめ）",
+   "confidence": "aggregator",
+   "reason": "一次情報で未確認（入荷Nowの掲載のみ）。ファミマオンラインは海外からのアクセスを受け付けず、このサーバーからは開けない"
+  }
+ ]
+}

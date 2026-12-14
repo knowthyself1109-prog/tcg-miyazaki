@@ -50,8 +50,26 @@ def cmd_ingest(args) -> int:
         result, _ = db.upsert_listing(con, it, at)
         stats[result] += 1
     for u in doc.get("unverified", []):
-        con.execute("INSERT INTO unverified (card_type, summary, shop, found_via, hint_url, apply_url, reason, reported_at) VALUES (?,?,?,?,?,?,?,?)",
-                    (u.get("card_type", card), u["summary"], u.get("shop"), u.get("found_via"), u.get("hint_url"), u.get("apply_url"), u.get("reason"), db.iso(at)))
+        card_u = u.get("card_type", card)
+        cols = ("product", "sale_type", "start_at", "end_at", "result_at", "result_text", "buy_period", "pickup", "pickup_place", "price", "conditions", "confidence")
+        vals = {k: u.get(k) for k in cols}
+        for k in ("start_at", "result_at"):
+            if vals[k]: vals[k] = db.iso(db.parse_dt(vals[k]))
+        if vals["end_at"]: vals["end_at"] = db.iso(db.parse_end(vals["end_at"]))
+        # 同じ店・同じ商品・同じ締切のものは、二重に入れず中身を更新する（毎晩の巡回で重ならないように）
+        dup = None
+        if vals["product"] and vals["end_at"]:
+            for r in con.execute("SELECT id, product, shop FROM unverified WHERE resolved=0 AND card_type=? AND end_at=?", (card_u, vals["end_at"])):
+                if db.norm_key(r["shop"] or "") == db.norm_key(u.get("shop") or "") and db.norm_key(r["product"] or "") == db.norm_key(vals["product"]):
+                    dup = r["id"]; break
+        if dup:
+            sets = {k: v for k, v in {**vals, "summary": u["summary"], "hint_url": u.get("hint_url"), "apply_url": u.get("apply_url"), "reported_at": None}.items() if v is not None}
+            sets.pop("reported_at", None)
+            con.execute(f"UPDATE unverified SET {','.join(k + '=?' for k in sets)} WHERE id=?", [*sets.values(), dup])
+            stats["unverified_same"] = stats.get("unverified_same", 0) + 1
+            continue
+        con.execute("INSERT INTO unverified (card_type, summary, shop, found_via, hint_url, apply_url, reason, reported_at, product, sale_type, start_at, end_at, result_at, result_text, buy_period, pickup, pickup_place, price, conditions, confidence) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                    (card_u, u["summary"], u.get("shop"), u.get("found_via"), u.get("hint_url"), u.get("apply_url"), u.get("reason"), db.iso(at), *[vals[k] for k in cols]))
         stats["unverified"] += 1
     for rid in doc.get("resolve_unverified", []):   # 裏が取れた・対象外になった未確認を閉じる
         con.execute("UPDATE unverified SET resolved=1 WHERE id=?", (rid,))
@@ -128,6 +146,16 @@ def cmd_report(args) -> int:
     return 0
 
 
+def cmd_mark_published(args) -> int:
+    """公開した時刻を記録する。次回のビルドで、ここからの新着・変更・終了を冒頭に出す。"""
+    con = db.connect()
+    ts = args.at or db.iso(db.now())
+    con.execute("INSERT INTO meta (key, value) VALUES ('last_published_at', ?) ON CONFLICT(key) DO UPDATE SET value=excluded.value", (ts,))
+    con.commit()
+    print("last_published_at =", ts)
+    return 0
+
+
 def cmd_build(args) -> int:
     from . import site
     path = site.build(Path(args.out))
@@ -142,6 +170,7 @@ def main(argv=None) -> int:
     p = sub.add_parser("maintain"); p.set_defaults(f=cmd_maintain)
     p = sub.add_parser("verify"); p.add_argument("--card"); p.add_argument("--all", action="store_true"); p.set_defaults(f=cmd_verify)
     p = sub.add_parser("report"); p.add_argument("--card"); p.set_defaults(f=cmd_report)
+    p = sub.add_parser("mark-published"); p.add_argument("--at"); p.set_defaults(f=cmd_mark_published)
     p = sub.add_parser("build"); p.add_argument("--out", default=str(ROOT / "dist" / "index.html")); p.set_defaults(f=cmd_build)
     args = ap.parse_args(argv)
     return args.f(args)

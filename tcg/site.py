@@ -7,7 +7,9 @@
 from __future__ import annotations
 
 import json
+from datetime import timedelta
 from pathlib import Path
+from urllib.parse import urlparse
 
 from . import db
 
@@ -61,6 +63,45 @@ def _has_alpha(data_uri: str) -> bool:
 TEMPLATE = Path(__file__).with_name("site_template.html")
 
 
+OFFICIAL_HOSTS = ("pokemon-card.com", "pokemoncenter-online.com", "onepiece-cardgame.com", "yugioh-card.com", "naruto-cardgame.com",
+                  "topps.com", "p-bandai.jp", "carddass.com", "union-arena.com", "unionarena-tcg.com")
+
+
+def _confidence(d: dict) -> str:
+    """確度のラベル。official=公式サイト（ブランド公式・公式ストア）、shop=販売店の自分のページ、predicted=日程表などからの予想"""
+    if "日程表画像" in (d.get("found_via") or "") or "予想" in (d.get("note") or ""):
+        return "predicted"
+    host = urlparse(d.get("source_url") or "").netloc.lower()
+    if any(host == h or host.endswith("." + h) for h in OFFICIAL_HOSTS):
+        return "official"
+    return "shop"
+
+
+def _diff(con, since: str | None, listings: list, leads: list) -> dict:
+    """前回公開（meta.last_published_at）からの新着・変更・終了。前回がなければ空。"""
+    out = {"since": since, "new": [], "changed": [], "ended": []}
+    if not since:
+        return out
+    brief = lambda x: {"card_type": x["card_type"], "shop": x.get("shop"), "product": x.get("product_name") or x.get("product") or x.get("summary", "")[:60]}
+    byid = {x["id"]: x for x in listings}
+    for x in listings:
+        if x["first_seen_at"] > since and x["status"] != "closed":
+            out["new"].append({**brief(x), "id": x["id"]})
+    for r in con.execute("SELECT listing_id, change, detail, at FROM changes WHERE at > ? AND change IN ('changed','closed') ORDER BY id", (since,)).fetchall():
+        x = byid.get(r["listing_id"])
+        if not x: continue
+        if r["change"] == "closed":
+            out["ended"].append({**brief(x), "id": x["id"]})
+        elif x["first_seen_at"] <= since:
+            out["changed"].append({**brief(x), "id": x["id"], "detail": r["detail"]})
+    for u in leads:
+        if u["reported_at"] > since:
+            out["new"].append({**brief(u), "id": "un-%s" % u["id"]})
+        elif u.get("end_at") and since < u["end_at"] < db.iso(db.now()):
+            out["ended"].append({**brief(u), "id": "un-%s" % u["id"]})
+    return out
+
+
 def collect_data() -> dict:
     con = db.connect()
     stores_doc = json.loads(db.STORES.read_text(encoding="utf-8"))
@@ -75,8 +116,15 @@ def collect_data() -> dict:
         d["history"] = [dict(h) for h in con.execute(
             "SELECT change, detail, at FROM changes WHERE listing_id=? ORDER BY id", (r["id"],)).fetchall()]
         listings.append(d)
-    unverified = [dict(r) for r in con.execute(
-        "SELECT id, card_type, summary, shop, hint_url, apply_url, reason, reported_at FROM unverified WHERE resolved=0 ORDER BY id DESC").fetchall()]
+    now = db.now()
+    unverified = []
+    for r in con.execute("SELECT id, card_type, summary, shop, hint_url, apply_url, reason, reported_at, product, sale_type, start_at, end_at, result_at, result_text, buy_period, pickup, pickup_place, price, conditions, confidence FROM unverified WHERE resolved=0 ORDER BY id DESC").fetchall():
+        d = dict(r)
+        rep = db.parse_dt(d["reported_at"])
+        if not d["end_at"] and rep and now - rep > timedelta(days=21):
+            continue                      # 締切が分からないまま3週間たった情報は、古いので出さない
+        d["confidence"] = d["confidence"] or "aggregator"
+        unverified.append(d)
     today = db.now().date().isoformat()
     products = [dict(r) for r in con.execute(
         "SELECT card_type, product_name, product_code, list_price, price_unit, release_date, official_url, note, image_url FROM products "
@@ -91,11 +139,14 @@ def collect_data() -> dict:
     for p in products:
         p.pop("image_url", None)
     runs = [dict(r) for r in con.execute("SELECT kind, card_type, started_at, stats FROM runs ORDER BY id DESC LIMIT 20").fetchall()]
+    since = (con.execute("SELECT value FROM meta WHERE key='last_published_at'").fetchone() or [None])[0]
+    diff = _diff(con, since, listings, unverified)
     return {
         "built_at": db.iso(db.now()),
         "card_names": db.CARD_NAMES,
         # 画面のカード種タブ（agents/collector.md の ACTIVE_CARDS と同じ並びにする）
-        "active_cards": ["pokemon", "onepiece", "yugioh", "naruto", "topps"],
+        "active_cards": ["pokemon", "onepiece", "topps", "yugioh", "unionarena", "naruto"],
+        "diff": diff,
         "listings": listings,
         "unverified": unverified,
         "products": products,
