@@ -950,27 +950,6 @@ function gcalUrl(it) {
   const q = new URLSearchParams({action: "TEMPLATE", text: "【締切24時間前】" + (it.shop || "") + " " + (it.product_name || it.product || ""), dates: f(end - 86400000) + "/" + f(end - 86400000 + 1800000), details: "応募締切 " + it.end_at + (it.apply_url || it.url || it.source_url ? "\n" + (it.apply_url || it.url || it.source_url) : "")});
   return "https://calendar.google.com/calendar/render?" + q.toString();
 }
-function saveIcs(id, btn) {
-  const all = allItems();
-  const list = id === "*" ? all.filter((it) => it.end_at && notDone(it) && it.conf !== "predicted" && !marks[it.id] && (!$("f-card").value || it.card_type === $("f-card").value)) : all.filter((it) => it.id === id);
-  if (!list.length) return;
-  const text = icsText(list);
-  const msg = (t) => { const o = btn.textContent; btn.textContent = t; setTimeout(() => { btn.textContent = o; }, 5000); };
-  const fname = id === "*" ? "tcg-deadlines.ics" : "tcg-deadline.ics";
-  const fallback = () => { try { navigator.clipboard.writeText(text); msg("保存できないため、内容をコピーしました"); } catch (e2) { msg("保存できませんでした"); } };
-  (async () => {
-    try {
-      const dl = window.claude && window.claude.use ? await window.claude.use("downloads") : null;
-      if (!dl) return fallback();
-      await dl.save({filename: fname, data: text});
-      msg("保存しました（開くとカレンダーに入ります）");
-    } catch (e) {
-      if (e && e.code === "declined") return;
-      fallback();
-    }
-  })();
-}
-
 // ---- これから発売（公式サイトで確認した発売予定。予約・抽選が始まったら上の一覧に出る） ----
 function productRowHTML(p) {
   const unit = {pack: "1パック", deck: "1個", box: "1BOX", set: "1セット"};
@@ -1380,7 +1359,6 @@ document.addEventListener("click", (e) => {
     if (um.dataset.confirm !== "1") { um.dataset.confirm = "1"; um.textContent = "本当に消す"; setTimeout(() => { um.dataset.confirm = ""; um.textContent = "履歴から消す"; }, 4000); return; }
     unmark(um.dataset.unmark); return;
   }
-  const ics = e.target.closest("button[data-ics]"); if (ics) { e.preventDefault(); saveIcs(ics.dataset.ics, ics); return; }
   const b = e.target.closest("button[data-mark]"); if (b) { e.preventDefault(); setMark(b.dataset.id, b.dataset.mark, !!b.dataset.hist); }
   const d = e.target.closest("button[data-del]"); if (d) deleteEntry(d.dataset.del, d);
 });

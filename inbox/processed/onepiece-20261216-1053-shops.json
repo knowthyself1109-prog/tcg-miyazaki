@@ -1,0 +1,50 @@
+{
+ "card_type": "onepiece",
+ "run_at": "2026-12-16T10:53:41+00:00",
+ "products": [],
+ "listings": [],
+ "unverified": [
+  {
+   "card_type": "onepiece",
+   "shop": "ドラゴンスター（店頭）",
+   "product": "ONE PIECEカードゲーム ブースターパック 神の支配【OP-18】",
+   "summary": "ドラゴンスター（店頭） ONE PIECEカードゲーム ブースターパック 神の支配【OP-18】のWEB抽選（〜12月18日(金)23:59）",
+   "sale_type": "lottery",
+   "start_at": "2026-12-15T22:00:00+09:00",
+   "end_at": "2026-12-18T23:59:00+09:00",
+   "result_at": "2026-12-20T00:00:00+09:00",
+   "result_text": null,
+   "buy_period": "12/21(月)〜12/23(水)",
+   "pickup": "store_unknown",
+   "pickup_place": "店頭（受取店は応募先の店・県内可否は未確認）",
+   "price": 5760,
+   "conditions": "モバイル会員限定、メンバーサービスの抽選申込みページから応募、受取時に本人確認書類が必要",
+   "apply_url": "https://dorasuta.membercard.jp/lottery",
+   "hint_url": "https://nyuka-now.com/archives/97393",
+   "found_via": "入荷Now（各種の抽選・予約情報まとめ）",
+   "confidence": "aggregator",
+   "reason": "一次情報で未確認（入荷Nowの掲載のみ）。応募ページは会員ログインなどが必要で、開かない"
+  },
+  {
+   "card_type": "onepiece",
+   "shop": "ドラゴンスター（店頭）",
+   "product": "ONE PIECEカードゲーム ブースターパック 世界最強の戦士【OP-17】",
+   "summary": "ドラゴンスター（店頭） ONE PIECEカードゲーム ブースターパック 世界最強の戦士【OP-17】のWEB抽選（〜12月18日(金)23:59）",
+   "sale_type": "lottery",
+   "start_at": "2026-12-15T22:00:00+09:00",
+   "end_at": "2026-12-18T23:59:00+09:00",
+   "result_at": "2026-12-20T00:00:00+09:00",
+   "result_text": null,
+   "buy_period": "12/21(月)〜12/23(水)",
+   "pickup": "store_unknown",
+   "pickup_place": "店頭（受取店は応募先の店・県内可否は未確認）",
+   "price": 5760,
+   "conditions": "モバイル会員限定、メンバーサービスの抽選申込みページから応募、受取時に本人確認書類が必要",
+   "apply_url": "https://dorasuta.membercard.jp/lottery",
+   "hint_url": "https://nyuka-now.com/archives/97393",
+   "found_via": "入荷Now（各種の抽選・予約情報まとめ）",
+   "confidence": "aggregator",
+   "reason": "一次情報で未確認（入荷Nowの掲載のみ）。応募ページは会員ログインなどが必要で、開かない"
+  }
+ ]
+}

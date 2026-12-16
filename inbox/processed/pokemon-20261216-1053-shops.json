@@ -1,0 +1,50 @@
+{
+ "card_type": "pokemon",
+ "run_at": "2026-12-16T10:53:41+00:00",
+ "products": [],
+ "listings": [],
+ "unverified": [
+  {
+   "card_type": "pokemon",
+   "shop": "ドラゴンスター通販",
+   "product": "ポケモンカード 30th CELEBRATION BOX",
+   "summary": "ドラゴンスター通販 ポケモンカード 30th CELEBRATION BOXのWEB抽選（〜12月16日(水)23:59）",
+   "sale_type": "lottery",
+   "start_at": "2026-12-14T22:00:00+09:00",
+   "end_at": "2026-12-16T23:59:00+09:00",
+   "result_at": "2026-12-17T00:00:00+09:00",
+   "result_text": null,
+   "buy_period": "12/17(木)〜12/23(水)",
+   "pickup": "online",
+   "pickup_place": "配送・オンライン",
+   "price": null,
+   "conditions": "メンバーサービスの抽選申込みページから応募",
+   "apply_url": "https://dorasuta.membercard.jp/lottery",
+   "hint_url": "https://nyuka-now.com/archives/2459",
+   "found_via": "入荷Now（各種の抽選・予約情報まとめ）",
+   "confidence": "aggregator",
+   "reason": "一次情報で未確認（入荷Nowの掲載のみ）。応募ページは会員ログインなどが必要で、開かない"
+  },
+  {
+   "card_type": "pokemon",
+   "shop": "ドラゴンスター（店頭）",
+   "product": "ポケモンカード 30th CELEBRATION BOX",
+   "summary": "ドラゴンスター（店頭） ポケモンカード 30th CELEBRATION BOXのWEB抽選（〜12月16日(水)23:59）",
+   "sale_type": "lottery",
+   "start_at": "2026-12-14T22:00:00+09:00",
+   "end_at": "2026-12-16T23:59:00+09:00",
+   "result_at": "2026-12-17T00:00:00+09:00",
+   "result_text": null,
+   "buy_period": "12/17(木)〜12/23(水)",
+   "pickup": "online",
+   "pickup_place": "配送・オンライン",
+   "price": null,
+   "conditions": "メンバーサービスの抽選申込みページから応募",
+   "apply_url": "https://dorasuta.membercard.jp/lottery",
+   "hint_url": "https://nyuka-now.com/archives/159770",
+   "found_via": "入荷Now（各種の抽選・予約情報まとめ）",
+   "confidence": "aggregator",
+   "reason": "一次情報で未確認（入荷Nowの掲載のみ）。応募ページは会員ログインなどが必要で、開かない"
+  }
+ ]
+}
