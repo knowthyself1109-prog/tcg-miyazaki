@@ -1,0 +1,29 @@
+{
+ "card_type": "unionarena",
+ "run_at": "2026-12-17T10:53:49+00:00",
+ "products": [],
+ "listings": [],
+ "unverified": [
+  {
+   "card_type": "unionarena",
+   "shop": "ファミマオンライン",
+   "product": "UNION ARENA ブースターパック「青春ブタ野郎」シリーズ【UA64BT】",
+   "summary": "ファミマオンライン UNION ARENA ブースターパック「青春ブタ野郎」シリーズ【UA64BT】のWEB抽選（〜12月17日(木)23:59）",
+   "sale_type": "lottery",
+   "start_at": "2026-12-11T10:00:00+09:00",
+   "end_at": "2026-12-17T23:59:00+09:00",
+   "result_at": "2026-12-21T00:00:00+09:00",
+   "result_text": null,
+   "buy_period": "4月30日(金)〜5月13日(木)",
+   "pickup": "online",
+   "pickup_place": "未確認",
+   "price": 6160,
+   "conditions": "メルマガ会員限定",
+   "apply_url": "https://famima-online.family.co.jp/item?itemCode=100164239579603140",
+   "hint_url": "https://nyuka-now.com/archives/134874",
+   "found_via": "入荷Now（各種の抽選・予約情報まとめ）",
+   "confidence": "aggregator",
+   "reason": "一次情報で未確認（入荷Nowの掲載のみ）。ファミマオンラインは海外からのアクセスを受け付けず、このサーバーからは開けない"
+  }
+ ]
+}
