@@ -1,0 +1,50 @@
+{
+ "card_type": "yugioh",
+ "run_at": "2026-12-18T10:53:54+00:00",
+ "products": [],
+ "listings": [],
+ "unverified": [
+  {
+   "card_type": "yugioh",
+   "shop": "ゲオ",
+   "product": "遊戯王OCG デュエルモンスターズ PRIDE AND SOUL BOX",
+   "summary": "ゲオ 遊戯王OCG デュエルモンスターズ PRIDE AND SOUL BOXの抽選（〜1月4日(月)23:59）",
+   "sale_type": "first_come",
+   "start_at": null,
+   "end_at": "2027-01-04T23:59:00+09:00",
+   "result_at": null,
+   "result_text": null,
+   "buy_period": null,
+   "pickup": "store_unknown",
+   "pickup_place": "店頭（受取店は応募先の店・県内可否は未確認）",
+   "price": 5874,
+   "conditions": "1人あたりの購入数に上限あり",
+   "apply_url": "https://geo-online.co.jp/",
+   "hint_url": "https://nyuka-now.com/archives/72605",
+   "found_via": "入荷Now（各種の抽選・予約情報まとめ）",
+   "confidence": "aggregator",
+   "reason": "一次情報で未確認（入荷Nowの掲載のみ）。応募ページは会員ログインなどが必要で、開かない"
+  },
+  {
+   "card_type": "yugioh",
+   "shop": "ドラゴンスター（店頭）",
+   "product": "遊戯王OCG デュエルモンスターズ LIMIT OVER COLLECTION －THE HEROES－",
+   "summary": "ドラゴンスター（店頭） 遊戯王OCG デュエルモンスターズ LIMIT OVER COLLECTION －THE HEROES－のWEB抽選（〜3月10日(火)23:59）",
+   "sale_type": "lottery",
+   "start_at": "2027-03-08T22:00:00+09:00",
+   "end_at": "2027-03-10T23:59:00+09:00",
+   "result_at": null,
+   "result_text": "3/11予定",
+   "buy_period": null,
+   "pickup": "store_unknown",
+   "pickup_place": "店頭（受取店は応募先の店・県内可否は未確認）",
+   "price": null,
+   "conditions": null,
+   "apply_url": "https://dorasuta.membercard.jp/lottery",
+   "hint_url": "https://nyuka-now.com/archives/72605",
+   "found_via": "入荷Now（各種の抽選・予約情報まとめ）",
+   "confidence": "aggregator",
+   "reason": "一次情報で未確認（入荷Nowの掲載のみ）。応募ページは会員ログインなどが必要で、開かない"
+  }
+ ]
+}
