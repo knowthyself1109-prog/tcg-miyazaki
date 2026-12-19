@@ -1,0 +1,29 @@
+{
+ "card_type": "pokemon",
+ "run_at": "2026-12-19T10:53:37+00:00",
+ "products": [],
+ "listings": [],
+ "unverified": [
+  {
+   "card_type": "pokemon",
+   "shop": "TSUTAYA",
+   "product": "ポケモンカード 30th CELEBRATION BOX",
+   "summary": "TSUTAYA ポケモンカード 30th CELEBRATION BOXのWEB抽選（〜12月20日(日)23:59）",
+   "sale_type": "lottery",
+   "start_at": "2026-12-18T10:00:00+09:00",
+   "end_at": "2026-12-20T23:59:00+09:00",
+   "result_at": "2026-12-28T00:00:00+09:00",
+   "result_text": null,
+   "buy_period": "2027/1/7(木)〜1/14(木)、受取時に顔写真付き本人確認書類",
+   "pickup": "outside",
+   "pickup_place": "県外の店（渋谷）で受取と見られる",
+   "price": null,
+   "conditions": "会員登録が必要、受取時に本人確認書類が必要",
+   "apply_url": "https://cloud-pass.jp/pr/7d2368001cf6752cf8f21a441fbba013534eb7b1cb67dbabeccf35bc14f63b5a",
+   "hint_url": "https://nyuka-now.com/archives/159770",
+   "found_via": "入荷Now（各種の抽選・予約情報まとめ）",
+   "confidence": "aggregator",
+   "reason": "一次情報で未確認（入荷Nowの掲載のみ）。応募ページは会員ログインなどが必要で、開かない"
+  }
+ ]
+}
