@@ -1,0 +1,29 @@
+{
+ "card_type": "onepiece",
+ "run_at": "2026-12-21T10:53:43+00:00",
+ "products": [],
+ "listings": [],
+ "unverified": [
+  {
+   "card_type": "onepiece",
+   "shop": "ドラゴンスター通販",
+   "product": "ONE PIECEカードゲーム ブースターパック 世界最強の戦士【OP-17】 ONE PIECEカードゲーム ブースターパック 神の支配【OP-18】",
+   "summary": "ドラゴンスター通販 ONE PIECEカードゲーム ブースターパック 世界最強の戦士【OP-17】 ONE PIECEカードゲーム ブースターパック 神の支配【OP-18】のWEB抽選（〜12月22日(火)23:59）",
+   "sale_type": "lottery",
+   "start_at": "2026-12-20T22:00:00+09:00",
+   "end_at": "2026-12-22T23:59:00+09:00",
+   "result_at": "2026-12-23T00:00:00+09:00",
+   "result_text": null,
+   "buy_period": "12/23(水)〜12/28(月)",
+   "pickup": "online",
+   "pickup_place": "配送・オンライン",
+   "price": 5760,
+   "conditions": "メンバーサービスの抽選申込みページから応募",
+   "apply_url": "https://dorasuta.membercard.jp/lottery",
+   "hint_url": "https://nyuka-now.com/archives/97393",
+   "found_via": "入荷Now（各種の抽選・予約情報まとめ）",
+   "confidence": "aggregator",
+   "reason": "一次情報で未確認（入荷Nowの掲載のみ）。応募ページは会員ログインなどが必要で、開かない"
+  }
+ ]
+}
